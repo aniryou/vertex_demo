@@ -1,6 +1,6 @@
 # infra/apigee/ — central governance plane (Apigee, OBO)
 
-Apigee X is the **single governed egress gateway** (the AgentCore-Gateway analog). This folder
+Apigee X is the **single governed egress gateway**. This folder
 holds the three proxy bundles (one per backend) and the in-VPC tester. Resources were created via
 `gcloud`/REST against the **60-day Evaluation org** ($0); **TODO: codify in Terraform**
 (`google_apigee_*`, `google_compute_*`).

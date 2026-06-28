@@ -1,6 +1,6 @@
 # vertex-demo — Phased Build Plan
 
-> Sequencing for the GCP-native build. Architecture is locked in [`decisions.md`](decisions.md) +
+> Sequencing for the build. Architecture is locked in [`decisions.md`](decisions.md) +
 > [`adr/0001`](adr/0001-managed-obo-and-central-governance.md). Build the **spine first**, wire the
 > **Apigee governance plane** once the agent loop works, then the **two-user demo** proves OBO→RLS.
 
@@ -18,8 +18,7 @@ cut across them so each delivers something runnable.
 
 ## M1 — knowledge + RAG corpus
 
-- Author ontology/skills/KB (port from `../bedrock-demo/knowledge`); keep the pure-Python
-  `pyyaml`/`jsonschema` build + drift gate.
+- Author ontology/skills/KB; keep the pure-Python `pyyaml`/`jsonschema` build + drift gate.
 - KB docs → `gs://<bucket>/kb/`; create a **Vertex AI RAG Engine** corpus; ingest via
   `rag.import_files` LRO (post-apply `make ingest`). Script: [`infra/scripts/rag_corpus.py`](../infra/scripts/rag_corpus.py).
 - _Deliverable:_ a queryable RAG corpus + validated ontology artifacts.
@@ -33,7 +32,7 @@ cut across them so each delivers something runnable.
   Vertex RAG yet") → using **`text-embedding-005`** (768-dim, GA) until it is. Revisit later.
 - ✅ Live corpus `ragCorpora/YOUR_RAG_CORPUS_ID`; 3 docs ingested; retrieval verified.
 - _Follow-up:_ the pure-Python `pyyaml`/`jsonschema` ontology build/drift gate (content is
-  ported under `knowledge/`; the validator script is still TODO).
+  authored under `knowledge/`; the validator script is still TODO).
 
 ## M2 — agent spine (deferred identity)
 
@@ -58,8 +57,8 @@ cut across them so each delivers something runnable.
 
 ## M3 — tool stubs on Cloud Run (private)
 
-- Port the three FastAPI stubs (`sap`, `order_actions`, `snowflake`) to **Cloud Run** (uvicorn,
-  no mangum, `linux/amd64`), **internal ingress**.
+- The three FastAPI stubs (`sap`, `order_actions`, `snowflake`) on **Cloud Run** (uvicorn,
+  `linux/amd64`), **internal ingress**.
 - Snowflake stub: forward the OBO bearer (`X-Snowflake-Authorization-Token-Type: OAUTH`), keep
   **"no bearer ⇒ 401"**; Cortex Analyst over the `semantic_view`.
 - Commit `openapi.json` per backend (the Apigee proxy contract).
@@ -94,8 +93,8 @@ pay-as-you-go ~$1,500/mo / Standard $500/mo). Apigee API enabled; eval org provi
 **IN PROGRESS** (`organizations/YOUR_GCP_PROJECT_ID/operations/be7a15f8-…`, `disableVpcPeering:true`,
 us-central1) — done, org `ACTIVE`, `billingType: EVALUATION` ($0), env `eval`.
 
-**✅ OBO → Snowflake → RLS headline VALIDATED on real infra (2026-06-27)** using the reused AWS
-Entra + Snowflake setup (`.env`), via `infra/scripts/validate_obo_snowflake.py`:
+**✅ OBO → Snowflake → RLS headline VALIDATED on real infra (2026-06-27)** using the Entra +
+Snowflake setup (`.env`), via `infra/scripts/validate_obo_snowflake.py`:
 - Entra ROPC user token (aud=agent app, upn=test user) → **on-behalf-of** exchange →
   **Snowflake-scoped token** (aud=`api://YOUR_ENTRA_SNOWFLAKE_APP_ID…`, upn preserved, scp=`session:role-any`).
 - Direct Snowflake (External OAuth): authenticates as `SVC_TRIAGE_TEST_ENTRA` / role
@@ -103,8 +102,8 @@ Entra + Snowflake setup (`.env`), via `infra/scripts/validate_obo_snowflake.py`:
 - Deployed **Cloud Run snowflake stub `/ask`** (configured for real Snowflake via Secret Manager
   `snowflake-config`) with the OBO bearer → **Cortex Analyst** NL→SQL → `order_count=12`
   (RLS-scoped). Full chain agent-tool → Cloud Run → Cortex Analyst → Snowflake works.
-- This empirically closes the analysis's "highest-risk" gap #2 — and required **zero AWS** (Entra
-  OBO + Snowflake External OAuth are cloud-agnostic).
+- This proves the highest-risk seam end-to-end: per-user OBO reaching Snowflake RLS through the
+  managed gateway, entirely on GCP + Entra + Snowflake.
 
 **✅ OBO CENTRALIZED IN APIGEE — validated end-to-end (2026-06-27).** Built the governance plane on
 the eval org: VPC `vd-net` + subnet + **PSC endpoint** to the Apigee `serviceAttachment` (IP
@@ -149,10 +148,10 @@ superseded no-PSC engine `…/OLD_AGENT_ENGINE_ID`.
 
 - End-to-end **Cloud Trace** (ADK → Apigee → backend via `traceparent`); Apigee dashboards in
   **Cloud Monitoring**; token/cost custom metric; Gen AI Eval scheduled job.
-- Path-filtered **GitHub Actions** + WIF; human-gated deploy (port the bedrock-demo CI shape).
+- Path-filtered **GitHub Actions** + WIF; human-gated deploy.
 
 ## Open follow-ups (tracked, not blocking)
 
 Log PII pre-write masking, online-eval span parenting, render-time actor resolution
-(see [`aws-to-gcp-mapping.md`](aws-to-gcp-mapping.md)). Confirm region availability of Memory Bank,
+(see [`architecture.md`](architecture.md)). Confirm region availability of Memory Bank,
 Model Armor, RAG Engine, Apigee X for the target project.

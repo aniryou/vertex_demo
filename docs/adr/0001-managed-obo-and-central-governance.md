@@ -2,15 +2,13 @@
 
 - **Status:** Accepted (2026-06-27)
 - **Context scope:** `vertex-demo` identity, on-behalf-of, authorization, governance, observability
-- **GCP peer of:** `bedrock-demo/infra/docs/adr/0001-user-impersonation-obo.md`
 - **Supersedes:** the earlier "self-hosted OBO broker" + "coarse Apigee + IAM Conditions PDP" direction
 
 ## Context
 
-`vertex-demo` ports the AWS `bedrock-demo` order-triage agent to a GCP-native stack
-(Vertex AI Agent Engine + ADK + Gemini; Snowflake + Cortex Analyst; Entra IdP). The agent
-must call back-office tools **on behalf of the signed-in user** so the target system's own
-RBAC/RLS decides what the user may see/do.
+`vertex-demo` is an order-triage agent on a GCP-native stack (Vertex AI Agent Engine + ADK + Gemini;
+Snowflake + Cortex Analyst; Entra IdP). The agent must call back-office tools **on behalf of the
+signed-in user** so the target system's own RBAC/RLS decides what the user may see/do.
 
 The design is constrained by three user drivers:
 1. **Prefer managed services, minimize custom code** (custom code = maintenance burden).
@@ -18,22 +16,20 @@ The design is constrained by three user drivers:
 3. **Centralize governance and observability** — every agent→backend call passes through one
    managed control plane; no tool calls a backend directly.
 
-How the AWS demo works (ground truth): the agent forwards the inbound Entra user JWT to a
-**managed AgentCore Gateway**; the Gateway brokers OBO per target (Snowflake = Entra
-`TOKEN_EXCHANGE`; SAP/orders = the Gateway's own role via SigV4), enforces a Cedar policy, and
-is the single point of egress telemetry. The agent and stubs carry **zero token code**. Crucially,
-the Cedar policy is **near-trivial** — guard `principal.hasTag("scp")` (any authenticated Entra
-user) plus three flat per-tool permits, **no ABAC** — so all real per-user authorization already
-lives in Snowflake RLS.
+The required behavior: the agent forwards the inbound Entra user JWT to a **single managed gateway**;
+the gateway brokers OBO per target (Snowflake = Entra token exchange; SAP/orders = the gateway's own
+identity), enforces coarse access, and is the single point of egress telemetry. The agent and stubs
+carry **zero token code**. The only per-user decision that matters is order-data visibility — there
+is **no per-tool ABAC requirement** — so all real per-user authorization lives in Snowflake RLS.
 
 ## Decision
 
-**Apigee X is the single managed egress gateway** — the GCP analog of the AgentCore Gateway.
-Every tool call routes through it; authorization is delegated to the target.
+**Apigee X is the single managed egress gateway.** Every tool call routes through it; authorization
+is delegated to the target.
 
 1. **Tool layer:** the agent uses ADK in-process `OpenAPIToolset`; **all** tool base URLs point at
    Apigee proxies. The agent forwards the inbound Entra user JWT as the bearer and contains **no
-   token code** (same property as bedrock-demo).
+   token code**.
 2. **Snowflake target — per-user OBO (managed):** Apigee `VerifyJWT` (Entra) → `ServiceCallout`
    running the Entra `jwt-bearer` / `on_behalf_of` exchange (`assertion=<user token>`,
    `scope=<snowflake-resource>/session:role-any`) → `PopulateCache` (key = user×resource) →
@@ -43,7 +39,7 @@ Every tool call routes through it; authorization is delegated to the target.
 3. **SAP + order-actions targets — agent/gateway identity:** Apigee `VerifyJWT` (coarse) →
    `<GoogleIDToken>` mints a Google ID token from the **Apigee proxy service account**
    (audience = Cloud Run URL) → private Cloud Run stub. No per-user RBAC (business logic only) —
-   the faithful analog of the AWS Gateway calling these with its own role.
+   these targets are called with the gateway's own identity.
 4. **Authorization is delegated.** No Cedar / OPA / IAM-Conditions PDP. Snowflake RLS/RBAC is the
    single authority for per-user *data* access. Apigee provides only **coarse central guards**:
    `VerifyJWT` (authn; invalid/missing user ⇒ 401) and a fixed tool surface.
@@ -83,9 +79,9 @@ Every tool call routes through it; authorization is delegated to the target.
 - **Negative / accepted:** **Apigee X** is a heavier, billable dependency, and the OBO step is an
   authored `ServiceCallout` policy (config, not zero). All tool traffic now depends on Apigee.
 - **Honest limits:** delegating authz means no separately-auditable per-user-per-tool allow/deny
-  before egress — acceptable here because the AWS Cedar policy never did per-user tool
-  differentiation, and the only per-user decision that matters (order data visibility) is enforced
-  by Snowflake RLS. Per-user **SAP** authorization is **not** implemented (deferred, as in AWS).
+  before egress — acceptable here because no per-tool differentiation is required, and the only
+  per-user decision that matters (order-data visibility) is enforced by Snowflake RLS. Per-user
+  **SAP** authorization is **not** implemented (deferred).
 
 ## Prerequisites / follow-ups
 

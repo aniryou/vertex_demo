@@ -1,6 +1,6 @@
 # CLAUDE.md — mono-repo root
 
-`vertex-demo` is a GCP-native port of the AWS `bedrock-demo` order-triage agent. Each top-level
+`vertex-demo` is an order-triage agent on a GCP-native stack. Each top-level
 folder has its **own `CLAUDE.md`** — read the folder's file when you work in it; this root file
 only covers what spans folders.
 
@@ -21,9 +21,8 @@ driving the deployed runtime. Decisions are in [`docs/decisions.md`](docs/decisi
 
 ## Architecture invariants (do not violate)
 
-- **Apigee X is the single governed egress gateway** for every tool call (the AgentCore-Gateway
-  analog). The agent never calls a backend directly; backends are **private Cloud Run** reachable
-  only via Apigee PSC.
+- **Apigee X is the single governed egress gateway** for every tool call. The agent never calls a
+  backend directly; backends are **private Cloud Run** reachable only via Apigee PSC.
 - **The agent forwards the inbound Entra user JWT as the bearer and holds NO token code.** OBO is a
   managed Apigee `ServiceCallout` (Entra `on_behalf_of`), not code in the agent or stubs.
 - **Authorization is delegated to the target.** Snowflake RLS/RBAC decides per-user data access;

@@ -1,8 +1,7 @@
 # app/
 
 The demo driver: a thin FastAPI client that signs the user in via **Entra**, forwards their JWT to
-the deployed agent, and streams the triage result to the browser. Ported from
-[`../../bedrock-demo/app`](../../bedrock-demo/app).
+the deployed agent, and streams the triage result to the browser.
 
 > **Status: scaffold** — not yet implemented. See [`../docs/build-plan.md`](../docs/build-plan.md) M5.
 

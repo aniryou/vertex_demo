@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the OBO -> Snowflake -> per-user RLS path (the bedrock-demo headline, on GCP).
+"""Validate the OBO -> Snowflake -> per-user RLS path.
 
 Reproduces, from the CLI, what Apigee will do in the deployed stack:
   1. mint a USER token for the test user (Entra ROPC, audience = agent app)

@@ -3,7 +3,7 @@
 Called on the **agent/gateway identity** (no per-user RBAC). Authorization (who may flag)
 lives at the gateway; this service enforces only the business rule: **only OPEN orders can
 be flagged**. The OPEN-only check uses a small in-memory status map here (a stand-in for the
-data-service `GET /orders/{id}` read, which is deferred — as in bedrock-demo).
+data-service `GET /orders/{id}` read, which is deferred).
 """
 from __future__ import annotations
 

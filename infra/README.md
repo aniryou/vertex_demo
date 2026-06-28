@@ -1,11 +1,9 @@
 # infra/
 
 The **Terraform orchestrator** (google + google-beta), and the home of the **Apigee egress
-gateway** — the single governed plane for every tool call. Ported from
-[`../../bedrock-demo/infra`](../../bedrock-demo/infra) (AWS provider → Google provider).
+gateway** — the single governed plane for every tool call.
 
-> **Status: scaffold** — not yet implemented. See [`../docs/build-plan.md`](../docs/build-plan.md)
-> M0 + M4.
+> **Status: built** (M0 + M4). See [`../docs/build-plan.md`](../docs/build-plan.md).
 
 ## Role
 
@@ -32,12 +30,12 @@ IAM, secrets, registry/buckets, and CI federation.
   detection). Keep `time_sleep` for IAM/propagation races.
 - A **separate Entra stack** (`azuread` provider) holds the app registrations.
 
-## Planned layout
+## Layout
 
 ```text
 infra/
-├── terraform/   # apigee.tf, runtime.tf, memory.tf, rag.tf, guardrail.tf, cloud_run.tf, iam.tf, ...
-├── bootstrap/   # GCS state bucket, Artifact Registry, WIF (M0)
-├── entra/       # azuread app registrations (agent app + Snowflake resource/scope)
-└── scripts/     # ingest, snowflake bootstrap, status smoke test
+├── terraform/   # network.tf, iam.tf, secrets.tf (+ outputs/variables/versions); GCS backend
+├── bootstrap/   # GCS state bucket, Artifact Registry, GCS buckets, service accounts, WIF (M0)
+├── apigee/      # the egress-gateway proxy bundles (Snowflake OBO, SAP/orders) + an in-VPC tester
+└── scripts/     # rag_corpus, validate_obo_snowflake, validate_gateway_proxies
 ```

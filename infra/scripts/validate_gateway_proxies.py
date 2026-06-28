@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Validate the SAP + order-actions GATEWAY-IDENTITY proxies through Apigee (on GCP).
+"""Validate the SAP + order-actions GATEWAY-IDENTITY proxies through Apigee.
 
 These two proxies mirror `vd-snowflake-obo` but use the GATEWAY identity instead of OBO:
 Apigee validates the Entra user JWT (coarse `VerifyJWT` gate), strips it, then calls the
 IAM-gated Cloud Run stub with a Google OIDC ID token minted from the proxy service account
-(`<Authentication><GoogleIDToken>`). No OBO, no per-user RBAC — matches bedrock-demo.
+(`<Authentication><GoogleIDToken>`). No OBO, no per-user RBAC.
 
 Path exercised: user token -> in-VPC tester -> Apigee (VerifyJWT + GoogleIDToken) -> Cloud Run stub.
 The caller sends ONLY the Entra user token; Apigee swaps in the gateway identity.

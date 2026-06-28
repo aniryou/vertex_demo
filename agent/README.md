@@ -1,10 +1,9 @@
 # agent/
 
-The cloud-agnostic reasoning loop: a **Google ADK** agent on **Vertex AI Agent Engine**, model
-**Gemini 2.5 Flash-Lite**. Ported from [`../../bedrock-demo/agent`](../../bedrock-demo/agent)
-(Strands → ADK).
+The reasoning loop: a **Google ADK** agent on **Vertex AI Agent Engine**, model
+**Gemini 2.5 Flash-Lite**.
 
-> **Status: scaffold** — not yet implemented. See [`../docs/build-plan.md`](../docs/build-plan.md) M2.
+> **Status: built.** See [`../docs/build-plan.md`](../docs/build-plan.md) M2.
 
 ## Role
 
@@ -29,15 +28,16 @@ streams a triage result. Knowledge (skills + `ontology.compiled.json`) is **bake
 
 - **Forwards the inbound Entra user JWT as the bearer; holds NO token code.** OBO happens in Apigee.
 - Decodes the JWT for the `sub` **memory key only — never for authorization**.
-- Tool names are ADK snake_case `operationId` (the AWS `<target>___<op>` scheme was a Gateway
-  artifact) — keep ontology bindings aligned.
+- Tool names are ADK snake_case `operationId` — keep ontology bindings aligned.
 
-## Planned layout
+## Layout
 
 ```text
 agent/
-├── src/order_triage/   # agent.py, runtime, gateway(→Apigee), identity, memory, tools/
-├── skills/  ontology/  kb/   # baked from ../knowledge at build time
+├── src/order_triage/   # agent.py, tools.py (→ Apigee + RAG), config.py
+├── scripts/            # run_local.py, deploy_agent_engine.py, test_deployed_apigee.py
 ├── pyproject.toml
 └── (Dockerfile optional — Agent Engine deploys from source)
 ```
+
+Knowledge (skills + `ontology.compiled.json` + bindings) is baked in from `../knowledge` at build time.

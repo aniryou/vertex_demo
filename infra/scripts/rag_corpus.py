@@ -2,7 +2,7 @@
 """Create (idempotently) the vertex-demo RAG corpus and ingest the KB docs.
 
 Vertex AI RAG Engine has no Terraform resource, so corpus provisioning + ingestion
-is this post-apply step (the GCP analog of bedrock-demo's `make ingest`). Uses ADC.
+is this post-apply step. Uses ADC.
 
 Pins the **Basic** RagManagedDb tier (cost-effective, no idle provisioning — the
 default; the Spanner-backed `Scaled` tier is the one that bills when idle).
