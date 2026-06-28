@@ -1,0 +1,3155 @@
+[
+  {
+    "key": "end-to-end",
+    "title": "End-to-end lifecycle \u2014 vertex-demo order-triage on Google Cloud",
+    "subtitle": "One frame: the live request spine (R1\u2013R7) with a build/deploy tributary (B1\u2013B5) above and an observe tributary below",
+    "desc": "An analyst triages an order. The app signs the user in via Entra and streams from a Vertex AI Agent Engine agent (ADK + Gemini, screened by Model Armor). Every tool call leaves through one Apigee X egress gateway, which brokers identity per target \u2014 per-user OBO for Snowflake, the gateway's own identity for SAP/order-actions. RAG policy lookup is a direct Vertex AI RAG Engine call. Build/deploy flows from a GitHub mono-repo through GitHub Actions + Terraform; telemetry flows to Cloud Trace, Cloud Monitoring, and BigQuery.",
+    "size": {
+      "w": 1620,
+      "h": 840
+    },
+    "nodes": [
+      {
+        "key": "entra",
+        "x": 700,
+        "y": 60,
+        "icon": "entra",
+        "title": "Microsoft Entra ID",
+        "sub": "IdP + OBO",
+        "label": "right"
+      },
+      {
+        "key": "github",
+        "x": 70,
+        "y": 210,
+        "icon": "github",
+        "title": "GitHub mono-repo",
+        "sub": "agent_kit + knowledge",
+        "label": "below"
+      },
+      {
+        "key": "gha",
+        "x": 280,
+        "y": 210,
+        "icon": "ghactions",
+        "title": "GitHub Actions",
+        "sub": "path-filtered \u00b7 WIF",
+        "label": "below"
+      },
+      {
+        "key": "tf",
+        "x": 490,
+        "y": 210,
+        "icon": "terraform",
+        "title": "Terraform",
+        "sub": "GCS backend \u00b7 apply",
+        "label": "below"
+      },
+      {
+        "key": "ar",
+        "x": 700,
+        "y": 210,
+        "icon": "gcp_gcr",
+        "title": "Artifact Registry",
+        "sub": "Cloud Build \u00b7 amd64",
+        "label": "below"
+      },
+      {
+        "key": "analyst",
+        "x": 70,
+        "y": 440,
+        "icon": "user",
+        "title": "Analyst",
+        "sub": "triage an order",
+        "label": "below"
+      },
+      {
+        "key": "app",
+        "x": 280,
+        "y": 440,
+        "icon": "gcp_run",
+        "title": "Cloud Run app",
+        "sub": "FastAPI \u00b7 Entra sign-in",
+        "label": "below"
+      },
+      {
+        "key": "ae",
+        "x": 490,
+        "y": 440,
+        "icon": "gcp_vertex",
+        "title": "Agent Engine",
+        "sub": "ADK runtime \u00b7 forwards JWT",
+        "label": "below"
+      },
+      {
+        "key": "apigee",
+        "x": 770,
+        "y": 440,
+        "icon": "gcp_apigee",
+        "title": "Apigee X",
+        "sub": "single egress \u00b7 VerifyJWT",
+        "label": "below"
+      },
+      {
+        "key": "armor",
+        "x": 280,
+        "y": 600,
+        "icon": "gcp_armor",
+        "title": "Model Armor",
+        "sub": "prompt-injection screen",
+        "label": "below"
+      },
+      {
+        "key": "gemini",
+        "x": 490,
+        "y": 600,
+        "icon": "gcp_vertex",
+        "title": "Gemini 2.5 Flash-Lite",
+        "sub": "triage reasoning",
+        "label": "below"
+      },
+      {
+        "key": "memory",
+        "x": 670,
+        "y": 600,
+        "icon": "gcp_vertex",
+        "title": "Sessions + Memory",
+        "sub": "short + long-term",
+        "label": "below"
+      },
+      {
+        "key": "snowstub",
+        "x": 1040,
+        "y": 350,
+        "icon": "gcp_run",
+        "title": "Cloud Run snowflake",
+        "sub": "private \u00b7 PSC-only",
+        "label": "below"
+      },
+      {
+        "key": "sapstub",
+        "x": 1040,
+        "y": 470,
+        "icon": "gcp_run",
+        "title": "Cloud Run SAP+orders",
+        "sub": "private \u00b7 PSC-only",
+        "label": "below"
+      },
+      {
+        "key": "snow",
+        "x": 1470,
+        "y": 350,
+        "icon": "snowflake",
+        "title": "Snowflake",
+        "sub": "Cortex Analyst \u00b7 RLS",
+        "label": "below"
+      },
+      {
+        "key": "rag",
+        "x": 1040,
+        "y": 600,
+        "icon": "gcp_vertex",
+        "title": "RAG Engine",
+        "sub": "text-embedding-005",
+        "label": "below"
+      },
+      {
+        "key": "gcs",
+        "x": 1280,
+        "y": 600,
+        "icon": "gcp_gcs",
+        "title": "Cloud Storage",
+        "sub": "kb/ policy docs",
+        "label": "below"
+      },
+      {
+        "key": "secrets",
+        "x": 980,
+        "y": 210,
+        "icon": "gcp_secrets",
+        "title": "Secret Manager",
+        "sub": "Apigee KVM \u00b7 Entra secret",
+        "label": "below"
+      },
+      {
+        "key": "trace",
+        "x": 280,
+        "y": 740,
+        "icon": "gcp_monitoring",
+        "title": "Cloud Trace",
+        "sub": "one traceparent trace",
+        "label": "below"
+      },
+      {
+        "key": "mon",
+        "x": 770,
+        "y": 740,
+        "icon": "gcp_monitoring",
+        "title": "Cloud Monitoring",
+        "sub": "token metric \u00b7 SLOs",
+        "label": "below"
+      },
+      {
+        "key": "bq",
+        "x": 1040,
+        "y": 740,
+        "icon": "gcp_bigquery",
+        "title": "BigQuery",
+        "sub": "req-resp + analytics",
+        "label": "below"
+      },
+      {
+        "key": "eval",
+        "x": 1280,
+        "y": 740,
+        "icon": "gcp_vertex",
+        "title": "Gen AI Eval",
+        "sub": "scheduled scores",
+        "label": "below"
+      }
+    ],
+    "groups": [
+      {
+        "label": "Google Cloud \u00b7 us-central1",
+        "dashed": false,
+        "nodes": [
+          "github",
+          "gha",
+          "tf",
+          "ar",
+          "app",
+          "ae",
+          "apigee",
+          "gemini",
+          "armor",
+          "memory",
+          "rag",
+          "gcs",
+          "snowstub",
+          "sapstub",
+          "secrets",
+          "trace",
+          "mon",
+          "bq",
+          "eval"
+        ],
+        "pad": 38
+      },
+      {
+        "label": "Build & deploy",
+        "dashed": true,
+        "nodes": [
+          "gha",
+          "tf",
+          "ar"
+        ],
+        "pad": 22
+      },
+      {
+        "label": "Vertex AI",
+        "dashed": true,
+        "nodes": [
+          "ae",
+          "gemini",
+          "armor",
+          "memory"
+        ],
+        "pad": 24
+      },
+      {
+        "label": "Cloud Run backends",
+        "dashed": true,
+        "nodes": [
+          "snowstub",
+          "sapstub"
+        ],
+        "pad": 24
+      },
+      {
+        "label": "Observe",
+        "dashed": true,
+        "nodes": [
+          "trace",
+          "mon",
+          "bq",
+          "eval"
+        ],
+        "pad": 24
+      }
+    ],
+    "edges": [
+      {
+        "s": "github",
+        "d": "gha",
+        "kind": "req",
+        "label": "B1 push",
+        "n": "B1",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "gha",
+        "d": "tf",
+        "kind": "req",
+        "label": "B2 plan",
+        "n": "B2",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "tf",
+        "d": "ar",
+        "kind": "req",
+        "label": "B3 build img",
+        "n": "B3",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "tf",
+        "d": "ae",
+        "kind": "req",
+        "label": "B4 deploy PSC-I",
+        "n": "B4",
+        "ss": "b",
+        "ds": "t",
+        "via": null
+      },
+      {
+        "s": "tf",
+        "d": "apigee",
+        "kind": "req",
+        "label": "B5 import proxies",
+        "n": "B5",
+        "ss": "br",
+        "ds": "t",
+        "via": [
+          [
+            640,
+            320
+          ]
+        ]
+      },
+      {
+        "s": "entra",
+        "d": "app",
+        "kind": "id",
+        "label": "R1 sign-in",
+        "n": "R1",
+        "ss": "b",
+        "ds": "l",
+        "via": [
+          [
+            700,
+            150
+          ],
+          [
+            180,
+            150
+          ],
+          [
+            180,
+            440
+          ]
+        ],
+        "lp": [
+          180,
+          330
+        ]
+      },
+      {
+        "s": "analyst",
+        "d": "app",
+        "kind": "req",
+        "label": "R2 triage",
+        "n": "R2",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "app",
+        "d": "ae",
+        "kind": "req",
+        "label": "R3 stream + JWT",
+        "n": "R3",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "ae",
+        "d": "gemini",
+        "kind": "req",
+        "label": "R4 reason",
+        "n": "R4",
+        "ss": "b",
+        "ds": "t",
+        "via": null
+      },
+      {
+        "s": "gemini",
+        "d": "armor",
+        "kind": "sup",
+        "label": "screen",
+        "n": null,
+        "ss": "l",
+        "ds": "r",
+        "via": null
+      },
+      {
+        "s": "gemini",
+        "d": "memory",
+        "kind": "sup",
+        "label": "recall",
+        "n": null,
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "ae",
+        "d": "rag",
+        "kind": "req",
+        "label": "R5 search_policies",
+        "n": "R5",
+        "ss": "b",
+        "ds": "l",
+        "via": [
+          [
+            430,
+            700
+          ]
+        ]
+      },
+      {
+        "s": "rag",
+        "d": "gcs",
+        "kind": "sup",
+        "label": "ingest",
+        "n": null,
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "ae",
+        "d": "apigee",
+        "kind": "req",
+        "label": "R6 tool call",
+        "n": "R6",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "apigee",
+        "d": "snowstub",
+        "kind": "req",
+        "label": "R7a OBO callout",
+        "n": "R7a",
+        "ss": "tr",
+        "ds": "l",
+        "via": [
+          [
+            920,
+            350
+          ]
+        ]
+      },
+      {
+        "s": "apigee",
+        "d": "sapstub",
+        "kind": "req",
+        "label": "R7b GoogleIDToken",
+        "n": "R7b",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "snowstub",
+        "d": "snow",
+        "kind": "req",
+        "label": "OAUTH bearer",
+        "n": null,
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "apigee",
+        "d": "secrets",
+        "kind": "id",
+        "label": "client secret",
+        "n": null,
+        "ss": "t",
+        "ds": "b",
+        "via": null
+      },
+      {
+        "s": "apigee",
+        "d": "trace",
+        "kind": "sup",
+        "label": "traceparent",
+        "n": null,
+        "ss": "b",
+        "ds": "r",
+        "via": [
+          [
+            770,
+            680
+          ]
+        ]
+      },
+      {
+        "s": "apigee",
+        "d": "mon",
+        "kind": "sup",
+        "label": "metrics",
+        "n": null,
+        "ss": "b",
+        "ds": "t",
+        "via": null
+      },
+      {
+        "s": "apigee",
+        "d": "bq",
+        "kind": "sup",
+        "label": "analytics",
+        "n": null,
+        "ss": "br",
+        "ds": "t",
+        "via": [
+          [
+            1160,
+            680
+          ]
+        ]
+      },
+      {
+        "s": "eval",
+        "d": "gcs",
+        "kind": "sup",
+        "label": "scores \u2192 kb",
+        "n": null,
+        "ss": "t",
+        "ds": "b",
+        "via": null
+      }
+    ],
+    "notes": "Hero view. Three bands: build tributary (B1\u2013B5) top, live request spine (R1\u2013R7) middle, observe tributary bottom."
+  },
+  {
+    "key": "data-plane",
+    "title": "Detailed data plane \u2014 OBO \u2192 Snowflake RLS",
+    "subtitle": "The per-user on-behalf-of wire from Entra JWT through one Apigee egress to Snowflake row-level security",
+    "desc": "A zoom on one tool call. The agent forwards the signed-in user's Entra JWT (it holds zero token code) to the single Apigee X egress gateway over the Agent Engine PSC interface. Apigee runs VerifyJWT (coarse authn), then a ServiceCallout that performs the Entra jwt-bearer / on_behalf_of exchange (scope=<snowflake-resource>/session:role-any) using the middle-tier client secret from KVM, caches the result per user x resource, and injects the Snowflake-audienced bearer. The private Cloud Run snowflake stub forwards it (X-Snowflake-Authorization-Token-Type: OAUTH); Snowflake External OAuth maps upn to a user and Cortex Analyst answers over the semantic_view under per-user RLS. The gateway-identity branch (SAP / order-actions) is shown briefly: VerifyJWT then GoogleIDToken minted from the proxy SA. This frame omits the build/deploy and observe tributaries and the RAG/memory side-paths \u2014 see the end-to-end view.",
+    "size": {
+      "w": 1640,
+      "h": 720
+    },
+    "nodes": [
+      {
+        "key": "entra",
+        "x": 760,
+        "y": 110,
+        "icon": "entra",
+        "title": "Microsoft Entra ID",
+        "sub": "IdP + OBO token exchange",
+        "label": "right"
+      },
+      {
+        "key": "analyst",
+        "x": 70,
+        "y": 340,
+        "icon": "user",
+        "title": "Analyst",
+        "sub": "triage an order",
+        "label": "below"
+      },
+      {
+        "key": "app",
+        "x": 250,
+        "y": 340,
+        "icon": "gcp_run",
+        "title": "Cloud Run app",
+        "sub": "FastAPI \u00b7 Entra sign-in",
+        "label": "below"
+      },
+      {
+        "key": "ae",
+        "x": 450,
+        "y": 340,
+        "icon": "gcp_vertex",
+        "title": "Agent Engine",
+        "sub": "ADK runtime \u00b7 forwards JWT",
+        "label": "below"
+      },
+      {
+        "key": "kit",
+        "x": 450,
+        "y": 510,
+        "icon": "python",
+        "title": "agent_kit",
+        "sub": "Apigee egress client",
+        "label": "below"
+      },
+      {
+        "key": "vpc",
+        "x": 660,
+        "y": 510,
+        "icon": "gcp_vpc",
+        "title": "VPC vd-net",
+        "sub": "PSC-I \u2192 PSC 10.10.0.2",
+        "label": "below"
+      },
+      {
+        "key": "apigee",
+        "x": 760,
+        "y": 340,
+        "icon": "gcp_apigee",
+        "title": "Apigee X",
+        "sub": "single egress \u00b7 VerifyJWT",
+        "label": "below"
+      },
+      {
+        "key": "secrets",
+        "x": 760,
+        "y": 510,
+        "icon": "gcp_secrets",
+        "title": "Secret Manager",
+        "sub": "Apigee KVM \u00b7 Entra secret",
+        "label": "below"
+      },
+      {
+        "key": "snowstub",
+        "x": 1090,
+        "y": 240,
+        "icon": "gcp_run",
+        "title": "Cloud Run snowflake",
+        "sub": "private \u00b7 PSC-only \u00b7 OAUTH",
+        "label": "below"
+      },
+      {
+        "key": "sapstub",
+        "x": 1090,
+        "y": 430,
+        "icon": "gcp_run",
+        "title": "Cloud Run SAP",
+        "sub": "private \u00b7 PSC-only \u00b7 IAM",
+        "label": "below"
+      },
+      {
+        "key": "ordstub",
+        "x": 1090,
+        "y": 560,
+        "icon": "gcp_run",
+        "title": "Cloud Run orders",
+        "sub": "private \u00b7 PSC-only \u00b7 IAM",
+        "label": "below"
+      },
+      {
+        "key": "snow",
+        "x": 1500,
+        "y": 240,
+        "icon": "snowflake",
+        "title": "Snowflake",
+        "sub": "Cortex Analyst \u00b7 per-user RLS",
+        "label": "below"
+      }
+    ],
+    "groups": [
+      {
+        "label": "Google Cloud \u00b7 us-central1",
+        "dashed": false,
+        "nodes": [
+          "analyst",
+          "app",
+          "ae",
+          "kit",
+          "vpc",
+          "apigee",
+          "secrets",
+          "snowstub",
+          "sapstub",
+          "ordstub"
+        ],
+        "pad": 38
+      },
+      {
+        "label": "Vertex AI",
+        "dashed": true,
+        "nodes": [
+          "ae",
+          "kit"
+        ],
+        "pad": 24
+      },
+      {
+        "label": "Apigee egress",
+        "dashed": true,
+        "nodes": [
+          "apigee"
+        ],
+        "pad": 26
+      },
+      {
+        "label": "Cloud Run backends",
+        "dashed": true,
+        "nodes": [
+          "snowstub",
+          "sapstub",
+          "ordstub"
+        ],
+        "pad": 24
+      }
+    ],
+    "edges": [
+      {
+        "s": "entra",
+        "d": "app",
+        "kind": "id",
+        "label": "1 sign-in",
+        "n": "1",
+        "ss": "l",
+        "ds": "t",
+        "via": [
+          [
+            250,
+            150
+          ]
+        ],
+        "lp": [
+          250,
+          200
+        ]
+      },
+      {
+        "s": "analyst",
+        "d": "app",
+        "kind": "req",
+        "label": "2 triage",
+        "n": "2",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "app",
+        "d": "ae",
+        "kind": "req",
+        "label": "3 stream + JWT",
+        "n": "3",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "ae",
+        "d": "apigee",
+        "kind": "req",
+        "label": "4 tool call + bearer",
+        "n": "4",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "ae",
+        "d": "kit",
+        "kind": "sup",
+        "label": "egress helper",
+        "n": null,
+        "ss": "b",
+        "ds": "t",
+        "via": null
+      },
+      {
+        "s": "apigee",
+        "d": "vpc",
+        "kind": "sup",
+        "label": "PSC reachability",
+        "n": null,
+        "ss": "bl",
+        "ds": "t",
+        "via": [
+          [
+            660,
+            430
+          ]
+        ]
+      },
+      {
+        "s": "apigee",
+        "d": "entra",
+        "kind": "id",
+        "label": "5 OBO exchange",
+        "n": "5",
+        "ss": "t",
+        "ds": "b",
+        "via": null
+      },
+      {
+        "s": "apigee",
+        "d": "secrets",
+        "kind": "id",
+        "label": "client secret",
+        "n": null,
+        "ss": "b",
+        "ds": "t",
+        "via": null
+      },
+      {
+        "s": "apigee",
+        "d": "snowstub",
+        "kind": "req",
+        "label": "6 Snowflake bearer",
+        "n": "6",
+        "ss": "tr",
+        "ds": "l",
+        "via": [
+          [
+            1000,
+            240
+          ]
+        ]
+      },
+      {
+        "s": "apigee",
+        "d": "sapstub",
+        "kind": "req",
+        "label": "6a GoogleIDToken",
+        "n": "6a",
+        "ss": "r",
+        "ds": "l",
+        "via": [
+          [
+            1000,
+            430
+          ]
+        ]
+      },
+      {
+        "s": "apigee",
+        "d": "ordstub",
+        "kind": "req",
+        "label": "6b GoogleIDToken",
+        "n": "6b",
+        "ss": "br",
+        "ds": "l",
+        "via": [
+          [
+            1000,
+            560
+          ]
+        ]
+      },
+      {
+        "s": "snowstub",
+        "d": "snow",
+        "kind": "req",
+        "label": "7 OAUTH bearer \u2192 RLS",
+        "n": "7",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      }
+    ],
+    "notes": "Data-plane zoom. Spine 1-7 is the per-user OBO path; 6a/6b are the gateway-identity branch. Apigee internal policy chain (VerifyJWT, ServiceCallout, PopulateCache, AssignMessage) is held inside the one Apigee box per service-altitude."
+  },
+  {
+    "key": "agent",
+    "title": "Agent reasoning plane \u2014 ADK + Gemini + agent_kit",
+    "subtitle": "Inside the Agent Engine loop \u2014 ADK LlmAgent, Gemini, four tools, agent_kit transport",
+    "desc": "Inside Agent Engine an ADK LlmAgent reasons with Gemini 2.5 Flash-Lite (every model turn screened by Model Armor; Sessions + Memory Bank give short/long-term recall). The agent exposes four tools. search_policies is a direct Vertex AI RAG Engine retrieval (RAG is not a governed backend). query_orders / get_credit_status / flag_order all route through the shared agent_kit library (call_apigee + user_jwt) out to Apigee X, forwarding the session-state user JWT; Apigee brokers identity per target. Egress to Apigee rides the Agent Engine PSC interface. This plane omits the build/deploy and observe tributaries and the analyst sign-in \u2014 see the end-to-end view.",
+    "size": {
+      "w": 1560,
+      "h": 760
+    },
+    "nodes": [
+      {
+        "key": "entra",
+        "x": 760,
+        "y": 70,
+        "icon": "entra",
+        "title": "Microsoft Entra ID",
+        "sub": "IdP + OBO",
+        "label": "right"
+      },
+      {
+        "key": "app",
+        "x": 70,
+        "y": 330,
+        "icon": "gcp_run",
+        "title": "Cloud Run app",
+        "sub": "FastAPI \u00b7 Entra sign-in",
+        "label": "below"
+      },
+      {
+        "key": "ae",
+        "x": 300,
+        "y": 330,
+        "icon": "gcp_vertex",
+        "title": "Agent Engine",
+        "sub": "ADK LlmAgent \u00b7 forwards JWT",
+        "label": "below"
+      },
+      {
+        "key": "gemini",
+        "x": 300,
+        "y": 560,
+        "icon": "gcp_vertex",
+        "title": "Gemini 2.5 Flash-Lite",
+        "sub": "triage reasoning",
+        "label": "below"
+      },
+      {
+        "key": "armor",
+        "x": 70,
+        "y": 560,
+        "icon": "gcp_armor",
+        "title": "Model Armor",
+        "sub": "screen-then-stream",
+        "label": "below"
+      },
+      {
+        "key": "memory",
+        "x": 530,
+        "y": 560,
+        "icon": "gcp_vertex",
+        "title": "Sessions + Memory",
+        "sub": "short + long-term",
+        "label": "below"
+      },
+      {
+        "key": "kit",
+        "x": 600,
+        "y": 330,
+        "icon": "python",
+        "title": "agent_kit",
+        "sub": "call_apigee \u00b7 user_jwt \u00b7 rag",
+        "label": "below"
+      },
+      {
+        "key": "rag",
+        "x": 880,
+        "y": 560,
+        "icon": "gcp_vertex",
+        "title": "RAG Engine",
+        "sub": "text-embedding-005",
+        "label": "below"
+      },
+      {
+        "key": "gcs",
+        "x": 1130,
+        "y": 560,
+        "icon": "gcp_gcs",
+        "title": "Cloud Storage",
+        "sub": "kb/ policy docs",
+        "label": "below"
+      },
+      {
+        "key": "apigee",
+        "x": 900,
+        "y": 330,
+        "icon": "gcp_apigee",
+        "title": "Apigee X",
+        "sub": "single egress \u00b7 VerifyJWT",
+        "label": "below"
+      },
+      {
+        "key": "vpc",
+        "x": 900,
+        "y": 150,
+        "icon": "gcp_vpc",
+        "title": "VPC vd-net",
+        "sub": "Agent Engine PSC-I",
+        "label": "right"
+      },
+      {
+        "key": "snowstub",
+        "x": 1180,
+        "y": 250,
+        "icon": "gcp_run",
+        "title": "Cloud Run snowflake",
+        "sub": "private \u00b7 PSC-only",
+        "label": "below"
+      },
+      {
+        "key": "sapstub",
+        "x": 1180,
+        "y": 410,
+        "icon": "gcp_run",
+        "title": "Cloud Run SAP+orders",
+        "sub": "private \u00b7 PSC-only",
+        "label": "below"
+      },
+      {
+        "key": "snow",
+        "x": 1450,
+        "y": 250,
+        "icon": "snowflake",
+        "title": "Snowflake",
+        "sub": "Cortex Analyst \u00b7 RLS",
+        "label": "below"
+      }
+    ],
+    "groups": [
+      {
+        "label": "Google Cloud \u00b7 us-central1",
+        "dashed": false,
+        "nodes": [
+          "app",
+          "ae",
+          "gemini",
+          "armor",
+          "memory",
+          "kit",
+          "rag",
+          "gcs",
+          "apigee",
+          "vpc",
+          "snowstub",
+          "sapstub"
+        ],
+        "pad": 38
+      },
+      {
+        "label": "Vertex AI \u00b7 Agent Engine",
+        "dashed": true,
+        "nodes": [
+          "ae",
+          "gemini",
+          "armor",
+          "memory"
+        ],
+        "pad": 26
+      },
+      {
+        "label": "Cloud Run backends",
+        "dashed": true,
+        "nodes": [
+          "snowstub",
+          "sapstub"
+        ],
+        "pad": 24
+      }
+    ],
+    "edges": [
+      {
+        "s": "entra",
+        "d": "app",
+        "kind": "id",
+        "label": "user JWT",
+        "n": null,
+        "ss": "l",
+        "ds": "t",
+        "via": [
+          [
+            70,
+            150
+          ]
+        ],
+        "lp": [
+          70,
+          150
+        ]
+      },
+      {
+        "s": "app",
+        "d": "ae",
+        "kind": "req",
+        "label": "1 stream + JWT",
+        "n": "1",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "ae",
+        "d": "gemini",
+        "kind": "req",
+        "label": "2 reason",
+        "n": "2",
+        "ss": "b",
+        "ds": "t",
+        "via": null
+      },
+      {
+        "s": "gemini",
+        "d": "armor",
+        "kind": "sup",
+        "label": "screen",
+        "n": null,
+        "ss": "l",
+        "ds": "r",
+        "via": null
+      },
+      {
+        "s": "gemini",
+        "d": "memory",
+        "kind": "sup",
+        "label": "recall",
+        "n": null,
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "ae",
+        "d": "rag",
+        "kind": "req",
+        "label": "3 search_policies",
+        "n": "3",
+        "ss": "br",
+        "ds": "l",
+        "via": [
+          [
+            410,
+            356
+          ],
+          [
+            410,
+            700
+          ],
+          [
+            820,
+            700
+          ],
+          [
+            820,
+            560
+          ]
+        ]
+      },
+      {
+        "s": "rag",
+        "d": "gcs",
+        "kind": "sup",
+        "label": "ingest",
+        "n": null,
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "ae",
+        "d": "kit",
+        "kind": "req",
+        "label": "4 tool call",
+        "n": "4",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "kit",
+        "d": "apigee",
+        "kind": "req",
+        "label": "5 call_apigee + JWT",
+        "n": "5",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "apigee",
+        "d": "vpc",
+        "kind": "sup",
+        "label": "PSC interface",
+        "n": null,
+        "ss": "t",
+        "ds": "b",
+        "via": null
+      },
+      {
+        "s": "apigee",
+        "d": "snowstub",
+        "kind": "req",
+        "label": "6a OBO callout",
+        "n": "6a",
+        "ss": "tr",
+        "ds": "l",
+        "via": [
+          [
+            1090,
+            250
+          ]
+        ]
+      },
+      {
+        "s": "apigee",
+        "d": "sapstub",
+        "kind": "req",
+        "label": "6b GoogleIDToken",
+        "n": "6b",
+        "ss": "br",
+        "ds": "l",
+        "via": [
+          [
+            1090,
+            410
+          ]
+        ]
+      },
+      {
+        "s": "snowstub",
+        "d": "snow",
+        "kind": "req",
+        "label": "OAUTH bearer",
+        "n": null,
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      }
+    ],
+    "notes": "Agent reasoning zoom-in. Defers build/deploy + observe tributaries and analyst sign-in to the end-to-end view."
+  },
+  {
+    "key": "knowledge",
+    "title": "Knowledge plane \u2014 ontology \u00b7 skills \u00b7 KB \u2192 RAG Engine",
+    "subtitle": "Authoring + validation in knowledge/, then KB docs publish to Cloud Storage and ingest into a Vertex AI RAG Engine corpus; search_policies retrieves at runtime",
+    "desc": "The knowledge/ folder is the file-based source of truth: ontology YAMLs (object/action/link types + datasources), *.skill.md procedures, and KB policy markdown, all gated by a pure-Python pyyaml/jsonschema build + git-diff drift check. Skills + compiled ontology bake into the agent; KB docs publish to Cloud Storage (gs://<bucket>/kb/) and ingest into a Vertex AI RAG Engine Serverless corpus (text-embedding-005, 768-dim, Vector Search) via rag.import_files (an LRO). At runtime the search_policies function tool calls rag.retrieval_query (top_k) and the Agent Engine grounds policy decisions on the returned passages. There is no Terraform resource for the corpus \u2014 it is provisioned by infra/scripts/rag_corpus.py post-apply.",
+    "size": {
+      "w": 1500,
+      "h": 720
+    },
+    "nodes": [
+      {
+        "key": "ont",
+        "x": 70,
+        "y": 200,
+        "icon": "github",
+        "title": "Ontology YAMLs",
+        "sub": "object/action/link \u00b7 datasources",
+        "label": "below"
+      },
+      {
+        "key": "skills",
+        "x": 70,
+        "y": 360,
+        "icon": "github",
+        "title": "Skills",
+        "sub": "*.skill.md playbooks",
+        "label": "below"
+      },
+      {
+        "key": "kbsrc",
+        "x": 70,
+        "y": 520,
+        "icon": "github",
+        "title": "KB policy docs",
+        "sub": "kb/ credit \u00b7 dispute \u00b7 review",
+        "label": "below"
+      },
+      {
+        "key": "schema",
+        "x": 280,
+        "y": 360,
+        "icon": "python",
+        "title": "JSON Schema",
+        "sub": "ontology + bindings",
+        "label": "below"
+      },
+      {
+        "key": "gate",
+        "x": 490,
+        "y": 360,
+        "icon": "python",
+        "title": "Build + drift gate",
+        "sub": "pyyaml \u00b7 jsonschema \u00b7 git-diff",
+        "label": "below"
+      },
+      {
+        "key": "gcs",
+        "x": 720,
+        "y": 520,
+        "icon": "gcp_gcs",
+        "title": "Cloud Storage",
+        "sub": "gs://bucket/kb/ docs",
+        "label": "below"
+      },
+      {
+        "key": "ragscript",
+        "x": 720,
+        "y": 360,
+        "icon": "python",
+        "title": "rag_corpus.py",
+        "sub": "post-apply \u00b7 no Terraform",
+        "label": "below"
+      },
+      {
+        "key": "rag",
+        "x": 970,
+        "y": 440,
+        "icon": "gcp_vertex",
+        "title": "RAG Engine corpus",
+        "sub": "Serverless \u00b7 text-embedding-005",
+        "label": "below"
+      },
+      {
+        "key": "vsearch",
+        "x": 1220,
+        "y": 520,
+        "icon": "gcp_vertex",
+        "title": "Vector Search",
+        "sub": "768-dim index backend",
+        "label": "below"
+      },
+      {
+        "key": "tool",
+        "x": 970,
+        "y": 200,
+        "icon": "python",
+        "title": "search_policies",
+        "sub": "FunctionTool \u00b7 retrieval_query",
+        "label": "below"
+      },
+      {
+        "key": "agent",
+        "x": 720,
+        "y": 200,
+        "icon": "gcp_vertex",
+        "title": "Agent Engine",
+        "sub": "ADK runtime \u00b7 grounds policy",
+        "label": "below"
+      }
+    ],
+    "groups": [
+      {
+        "label": "Google Cloud \u00b7 us-central1",
+        "dashed": false,
+        "nodes": [
+          "schema",
+          "gate",
+          "gcs",
+          "ragscript",
+          "rag",
+          "vsearch",
+          "tool",
+          "agent"
+        ],
+        "pad": 38
+      },
+      {
+        "label": "knowledge/ source of truth",
+        "dashed": true,
+        "nodes": [
+          "ont",
+          "skills",
+          "kbsrc"
+        ],
+        "pad": 30
+      },
+      {
+        "label": "Vertex AI RAG",
+        "dashed": true,
+        "nodes": [
+          "rag",
+          "vsearch"
+        ],
+        "pad": 26
+      }
+    ],
+    "edges": [
+      {
+        "s": "ont",
+        "d": "gate",
+        "kind": "req",
+        "label": "1 validate",
+        "n": "1",
+        "ss": "r",
+        "ds": "l",
+        "via": [
+          [
+            280,
+            200
+          ],
+          [
+            280,
+            330
+          ]
+        ]
+      },
+      {
+        "s": "skills",
+        "d": "gate",
+        "kind": "req",
+        "label": "validate",
+        "n": null,
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "schema",
+        "d": "gate",
+        "kind": "id",
+        "label": "schemas",
+        "n": null,
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "kbsrc",
+        "d": "gcs",
+        "kind": "req",
+        "label": "2 publish kb/",
+        "n": "2",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "ragscript",
+        "d": "rag",
+        "kind": "req",
+        "label": "3 import_files (LRO)",
+        "n": "3",
+        "ss": "r",
+        "ds": "tl",
+        "via": null
+      },
+      {
+        "s": "gcs",
+        "d": "rag",
+        "kind": "req",
+        "label": "4 ingest",
+        "n": "4",
+        "ss": "r",
+        "ds": "bl",
+        "via": null
+      },
+      {
+        "s": "rag",
+        "d": "vsearch",
+        "kind": "sup",
+        "label": "embed + index",
+        "n": null,
+        "ss": "b",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "agent",
+        "d": "tool",
+        "kind": "req",
+        "label": "5 search_policies",
+        "n": "5",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "tool",
+        "d": "rag",
+        "kind": "req",
+        "label": "6 retrieval_query \u00b7 top_k",
+        "n": "6",
+        "ss": "b",
+        "ds": "t",
+        "via": null
+      }
+    ],
+    "notes": "Knowledge plane zoom-in. Left band = file-based authoring + validation; right = ingest into RAG Engine and runtime retrieval."
+  },
+  {
+    "key": "security",
+    "title": "Security plane \u2014 Entra OBO \u00b7 Apigee VerifyJWT \u00b7 Snowflake RLS",
+    "subtitle": "One coarse central gate (VerifyJWT); a two-egress identity split (5a per-user OBO \u00b7 5b gateway identity); fine authz delegated to Snowflake RLS",
+    "desc": "The user signs in at the app via Microsoft Entra ID; the Cloud Run app forwards the user JWT and the Vertex AI Agent Engine runtime (its own service-account principal, no inbound user-JWT authorizer) forwards it onward. Apigee X runs VerifyJWT as the single coarse gate, then splits egress by target: (a) user authority \u2014 a ServiceCallout on-behalf-of exchange mints a Snowflake-scoped bearer, so Snowflake External OAuth applies per-user RLS; (b) gateway authority \u2014 GoogleIDToken from the proxy service account reaches IAM-gated private Cloud Run (SAP/orders, business logic only). Secret Manager / Apigee KVM holds the Entra client secret; Model Armor screens the model path; backends are private (internal ingress + PSC). No bearer means a hard 401, and the Entra sub is a memory key only, never an authorization input.",
+    "size": {
+      "w": 1560,
+      "h": 760
+    },
+    "nodes": [
+      {
+        "key": "entra",
+        "x": 690,
+        "y": 130,
+        "icon": "entra",
+        "title": "Microsoft Entra ID",
+        "sub": "IdP + OBO",
+        "label": "right"
+      },
+      {
+        "key": "analyst",
+        "x": 70,
+        "y": 330,
+        "icon": "user",
+        "title": "Analyst",
+        "sub": "signed-in user",
+        "label": "below"
+      },
+      {
+        "key": "app",
+        "x": 200,
+        "y": 330,
+        "icon": "gcp_run",
+        "title": "Cloud Run app",
+        "sub": "FastAPI \u00b7 Entra sign-in",
+        "label": "below"
+      },
+      {
+        "key": "ae",
+        "x": 490,
+        "y": 330,
+        "icon": "gcp_vertex",
+        "title": "Agent Engine",
+        "sub": "SA principal \u00b7 forwards JWT",
+        "label": "below"
+      },
+      {
+        "key": "apigee",
+        "x": 760,
+        "y": 330,
+        "icon": "gcp_apigee",
+        "title": "Apigee X",
+        "sub": "single egress \u00b7 VerifyJWT",
+        "label": "below"
+      },
+      {
+        "key": "secrets",
+        "x": 760,
+        "y": 540,
+        "icon": "gcp_secrets",
+        "title": "Secret Manager",
+        "sub": "Apigee KVM \u00b7 Entra secret",
+        "label": "below"
+      },
+      {
+        "key": "armor",
+        "x": 490,
+        "y": 540,
+        "icon": "gcp_armor",
+        "title": "Model Armor",
+        "sub": "prompt-injection screen",
+        "label": "below"
+      },
+      {
+        "key": "gemini",
+        "x": 280,
+        "y": 540,
+        "icon": "gcp_vertex",
+        "title": "Gemini 2.5",
+        "sub": "model path",
+        "label": "below"
+      },
+      {
+        "key": "memory",
+        "x": 490,
+        "y": 690,
+        "icon": "gcp_vertex",
+        "title": "Memory Bank",
+        "sub": "sub = key, never authz",
+        "label": "below"
+      },
+      {
+        "key": "snowstub",
+        "x": 1060,
+        "y": 250,
+        "icon": "gcp_run",
+        "title": "Cloud Run snowflake",
+        "sub": "private \u00b7 PSC-only",
+        "label": "below"
+      },
+      {
+        "key": "sapstub",
+        "x": 1060,
+        "y": 430,
+        "icon": "gcp_run",
+        "title": "Cloud Run SAP+orders",
+        "sub": "private \u00b7 PSC-only",
+        "label": "below"
+      },
+      {
+        "key": "vpc",
+        "x": 1060,
+        "y": 600,
+        "icon": "gcp_vpc",
+        "title": "VPC vd-net",
+        "sub": "PSC endpoint + PSC-I",
+        "label": "below"
+      },
+      {
+        "key": "snow",
+        "x": 1400,
+        "y": 250,
+        "icon": "snowflake",
+        "title": "Snowflake",
+        "sub": "Cortex Analyst \u00b7 per-user RLS",
+        "label": "below"
+      }
+    ],
+    "groups": [
+      {
+        "label": "Google Cloud \u00b7 us-central1",
+        "dashed": false,
+        "nodes": [
+          "app",
+          "ae",
+          "apigee",
+          "secrets",
+          "armor",
+          "gemini",
+          "memory",
+          "snowstub",
+          "sapstub",
+          "vpc"
+        ],
+        "pad": 38
+      },
+      {
+        "label": "Vertex AI runtime",
+        "dashed": true,
+        "nodes": [
+          "ae",
+          "gemini",
+          "armor",
+          "memory"
+        ],
+        "pad": 24
+      },
+      {
+        "label": "Cloud Run backends",
+        "dashed": true,
+        "nodes": [
+          "snowstub",
+          "sapstub"
+        ],
+        "pad": 24
+      }
+    ],
+    "edges": [
+      {
+        "s": "entra",
+        "d": "app",
+        "kind": "id",
+        "label": "1 sign-in",
+        "n": "1",
+        "ss": "b",
+        "ds": "t",
+        "via": null
+      },
+      {
+        "s": "analyst",
+        "d": "app",
+        "kind": "req",
+        "label": "2 triage",
+        "n": "2",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "app",
+        "d": "ae",
+        "kind": "id",
+        "label": "3 user JWT",
+        "n": "3",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "ae",
+        "d": "apigee",
+        "kind": "id",
+        "label": "4 bearer",
+        "n": "4",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "ae",
+        "d": "armor",
+        "kind": "sup",
+        "label": "screen",
+        "n": null,
+        "ss": "b",
+        "ds": "t",
+        "via": null
+      },
+      {
+        "s": "armor",
+        "d": "gemini",
+        "kind": "sup",
+        "label": "model IO",
+        "n": null,
+        "ss": "l",
+        "ds": "r",
+        "via": null
+      },
+      {
+        "s": "ae",
+        "d": "memory",
+        "kind": "sup",
+        "label": "partition",
+        "n": null,
+        "ss": "b",
+        "ds": "t",
+        "via": null
+      },
+      {
+        "s": "apigee",
+        "d": "secrets",
+        "kind": "id",
+        "label": "client secret",
+        "n": null,
+        "ss": "b",
+        "ds": "t",
+        "via": null
+      },
+      {
+        "s": "apigee",
+        "d": "snowstub",
+        "kind": "req",
+        "label": "5a OBO callout",
+        "n": "5a",
+        "ss": "tr",
+        "ds": "l",
+        "via": [
+          [
+            960,
+            250
+          ]
+        ]
+      },
+      {
+        "s": "apigee",
+        "d": "sapstub",
+        "kind": "req",
+        "label": "5b GoogleIDToken",
+        "n": "5b",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "snowstub",
+        "d": "snow",
+        "kind": "req",
+        "label": "OAUTH bearer",
+        "n": "6",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "snowstub",
+        "d": "vpc",
+        "kind": "sup",
+        "label": "PSC",
+        "n": null,
+        "ss": "b",
+        "ds": "t",
+        "via": null
+      }
+    ],
+    "notes": "Security zoom-in. Coarse gate = VerifyJWT at Apigee; fine authz delegated to Snowflake RLS. Two-egress split 5a/5b."
+  },
+  {
+    "key": "memory",
+    "title": "Memory plane \u2014 Sessions + Memory Bank",
+    "subtitle": "Per-user state: Sessions (short-term) + Memory Bank (long-term)",
+    "desc": "Each analyst turn runs on Agent Engine under the agent service account. ADK's VertexAiSessionService persists short-term turn state in Agent Engine Sessions; VertexAiMemoryBankService writes the closed turn to Memory Bank, where Gemini extracts durable facts, preferences, and summaries as distinct scopes. On the next turn, PreloadMemoryTool / RetrieveMemories runs a top_k semantic search and injects the hits into the prompt. The actor partition key is the Entra sub, read by the app and forwarded as session metadata \u2014 it is a memory key only, never an authorization input. session_id=None means a stateless turn.",
+    "size": {
+      "w": 1500,
+      "h": 760
+    },
+    "nodes": [
+      {
+        "key": "entra",
+        "x": 560,
+        "y": 60,
+        "icon": "entra",
+        "title": "Microsoft Entra ID",
+        "sub": "sub = memory key only",
+        "label": "right"
+      },
+      {
+        "key": "analyst",
+        "x": 70,
+        "y": 330,
+        "icon": "user",
+        "title": "Analyst",
+        "sub": "a triage turn",
+        "label": "below"
+      },
+      {
+        "key": "app",
+        "x": 230,
+        "y": 330,
+        "icon": "gcp_run",
+        "title": "Cloud Run app",
+        "sub": "forwards sub as actor",
+        "label": "below"
+      },
+      {
+        "key": "ae",
+        "x": 430,
+        "y": 330,
+        "icon": "gcp_vertex",
+        "title": "Agent Engine",
+        "sub": "ADK runtime \u00b7 per turn",
+        "label": "below"
+      },
+      {
+        "key": "sesssvc",
+        "x": 690,
+        "y": 230,
+        "icon": "gcp_vertex",
+        "title": "VertexAiSessionService",
+        "sub": "short-term turn state",
+        "label": "below"
+      },
+      {
+        "key": "memsvc",
+        "x": 690,
+        "y": 470,
+        "icon": "gcp_vertex",
+        "title": "VertexAiMemoryBankSvc",
+        "sub": "long-term write + read",
+        "label": "below"
+      },
+      {
+        "key": "preload",
+        "x": 430,
+        "y": 540,
+        "icon": "python",
+        "title": "PreloadMemoryTool",
+        "sub": "RetrieveMemories \u00b7 top_k",
+        "label": "below"
+      },
+      {
+        "key": "sessions",
+        "x": 950,
+        "y": 230,
+        "icon": "gcp_vertex",
+        "title": "Agent Engine Sessions",
+        "sub": "turn events \u00b7 session_id",
+        "label": "below"
+      },
+      {
+        "key": "membank",
+        "x": 950,
+        "y": 470,
+        "icon": "gcp_vertex",
+        "title": "Memory Bank",
+        "sub": "semantic store \u00b7 per actor",
+        "label": "below"
+      },
+      {
+        "key": "gemini",
+        "x": 950,
+        "y": 640,
+        "icon": "gcp_vertex",
+        "title": "Gemini 2.5 Flash-Lite",
+        "sub": "memory extraction",
+        "label": "below"
+      },
+      {
+        "key": "facts",
+        "x": 1280,
+        "y": 360,
+        "icon": "gcp_vertex",
+        "title": "facts scope",
+        "sub": "durable facts",
+        "label": "below"
+      },
+      {
+        "key": "prefs",
+        "x": 1280,
+        "y": 490,
+        "icon": "gcp_vertex",
+        "title": "preferences scope",
+        "sub": "analyst preferences",
+        "label": "below"
+      },
+      {
+        "key": "summaries",
+        "x": 1280,
+        "y": 620,
+        "icon": "gcp_vertex",
+        "title": "summaries scope",
+        "sub": "rolling summaries",
+        "label": "below"
+      }
+    ],
+    "groups": [
+      {
+        "label": "Google Cloud \u00b7 us-central1",
+        "dashed": false,
+        "nodes": [
+          "analyst",
+          "app",
+          "ae",
+          "sesssvc",
+          "memsvc",
+          "preload",
+          "sessions",
+          "membank",
+          "gemini",
+          "facts",
+          "prefs",
+          "summaries"
+        ],
+        "pad": 38
+      },
+      {
+        "label": "Agent Engine memory",
+        "dashed": true,
+        "nodes": [
+          "sessions",
+          "membank",
+          "gemini",
+          "facts",
+          "prefs",
+          "summaries"
+        ],
+        "pad": 30
+      }
+    ],
+    "edges": [
+      {
+        "s": "entra",
+        "d": "app",
+        "kind": "id",
+        "label": "sub claim",
+        "n": null,
+        "ss": "b",
+        "ds": "t",
+        "via": [
+          [
+            560,
+            200
+          ],
+          [
+            230,
+            200
+          ]
+        ],
+        "lp": [
+          400,
+          200
+        ]
+      },
+      {
+        "s": "analyst",
+        "d": "app",
+        "kind": "req",
+        "label": "1 turn",
+        "n": "1",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "app",
+        "d": "ae",
+        "kind": "req",
+        "label": "2 run + actor",
+        "n": "2",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "ae",
+        "d": "sesssvc",
+        "kind": "req",
+        "label": "3 append events",
+        "n": "3",
+        "ss": "tr",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "sesssvc",
+        "d": "sessions",
+        "kind": "req",
+        "label": "4 persist state",
+        "n": "4",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "memsvc",
+        "d": "membank",
+        "kind": "req",
+        "label": "5 add closed turn",
+        "n": "5",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "ae",
+        "d": "memsvc",
+        "kind": "req",
+        "label": "write",
+        "n": null,
+        "ss": "br",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "membank",
+        "d": "gemini",
+        "kind": "req",
+        "label": "6 extract",
+        "n": "6",
+        "ss": "b",
+        "ds": "t",
+        "via": null
+      },
+      {
+        "s": "gemini",
+        "d": "facts",
+        "kind": "req",
+        "label": "upsert",
+        "n": "7a",
+        "ss": "r",
+        "ds": "l",
+        "via": [
+          [
+            1180,
+            360
+          ]
+        ]
+      },
+      {
+        "s": "gemini",
+        "d": "prefs",
+        "kind": "req",
+        "label": "upsert",
+        "n": "7b",
+        "ss": "r",
+        "ds": "l",
+        "via": [
+          [
+            1160,
+            490
+          ]
+        ]
+      },
+      {
+        "s": "gemini",
+        "d": "summaries",
+        "kind": "req",
+        "label": "upsert",
+        "n": "7c",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "preload",
+        "d": "memsvc",
+        "kind": "req",
+        "label": "8 retrieve",
+        "n": "8",
+        "ss": "r",
+        "ds": "b",
+        "via": null
+      },
+      {
+        "s": "memsvc",
+        "d": "membank",
+        "kind": "sup",
+        "label": "top_k search",
+        "n": null,
+        "ss": "tr",
+        "ds": "bl",
+        "via": null
+      },
+      {
+        "s": "preload",
+        "d": "ae",
+        "kind": "req",
+        "label": "9 inject hits",
+        "n": "9",
+        "ss": "t",
+        "ds": "b",
+        "via": null
+      }
+    ],
+    "notes": "Memory zoom. Write path: 3-5 persist + add turn, 6-7 extract into scopes; read path: 8 retrieve, 9 preload into prompt."
+  },
+  {
+    "key": "observability",
+    "title": "Observability plane \u2014 Cloud Trace / Monitoring / BigQuery",
+    "subtitle": "One end-to-end traceparent trace (ADK + Apigee + backend), an explicit token/cost metric, and per-endpoint request-response + analytics logging",
+    "desc": "The runtime control plane emits telemetry into three sinks. ADK gen_ai OTel spans flow to Cloud Trace; Apigee propagates W3C traceparent so the ADK span, the Apigee span, and the backend span form ONE end-to-end trace. An explicit token/cost metric (low-card agent_id/model_id labels; high-card ids pushed to log fields; wrapped so it never breaks a turn) flows to Cloud Monitoring, which drives dashboards, alerting policies, google_monitoring_slo, and notification channels. Vertex request-response logging lands per-endpoint in BigQuery, joined by an Apigee Analytics export with custom dimensions (tool name, actor_id). Cloud Logging captures structured logs; a scheduled Gen AI Eval job reads sampled traces and writes scores back by trace_id. Tracing is enabled via AdkApp(enable_tracing=True) / GOOGLE_CLOUD_AGENT_ENGINE_ENABLE_TELEMETRY, not the generic launcher.",
+    "size": {
+      "w": 1600,
+      "h": 840
+    },
+    "nodes": [
+      {
+        "key": "ae",
+        "x": 240,
+        "y": 300,
+        "icon": "gcp_vertex",
+        "title": "Agent Engine",
+        "sub": "ADK gen_ai OTel spans",
+        "label": "below"
+      },
+      {
+        "key": "gemini",
+        "x": 240,
+        "y": 500,
+        "icon": "gcp_vertex",
+        "title": "Gemini 2.5 Flash-Lite",
+        "sub": "token usage attrs",
+        "label": "below"
+      },
+      {
+        "key": "kit",
+        "x": 240,
+        "y": 700,
+        "icon": "python",
+        "title": "agent_kit metric",
+        "sub": "never break a turn",
+        "label": "below"
+      },
+      {
+        "key": "apigee",
+        "x": 530,
+        "y": 300,
+        "icon": "gcp_apigee",
+        "title": "Apigee X",
+        "sub": "propagates traceparent",
+        "label": "below"
+      },
+      {
+        "key": "stub",
+        "x": 530,
+        "y": 500,
+        "icon": "gcp_run",
+        "title": "Cloud Run backend",
+        "sub": "backend span in trace",
+        "label": "below"
+      },
+      {
+        "key": "vlog",
+        "x": 530,
+        "y": 700,
+        "icon": "gcp_vertex",
+        "title": "Vertex req-resp log",
+        "sub": "per-endpoint",
+        "label": "below"
+      },
+      {
+        "key": "trace",
+        "x": 830,
+        "y": 300,
+        "icon": "gcp_monitoring",
+        "title": "Cloud Trace",
+        "sub": "one end-to-end trace",
+        "label": "below"
+      },
+      {
+        "key": "log",
+        "x": 830,
+        "y": 500,
+        "icon": "gcp_logging",
+        "title": "Cloud Logging",
+        "sub": "high-card ids \u00b7 PII mask gap",
+        "label": "below"
+      },
+      {
+        "key": "mon",
+        "x": 1110,
+        "y": 300,
+        "icon": "gcp_monitoring",
+        "title": "Cloud Monitoring",
+        "sub": "token/cost metric",
+        "label": "below"
+      },
+      {
+        "key": "bq",
+        "x": 1110,
+        "y": 600,
+        "icon": "gcp_bigquery",
+        "title": "BigQuery",
+        "sub": "req-resp + analytics export",
+        "label": "below"
+      },
+      {
+        "key": "dash",
+        "x": 1390,
+        "y": 180,
+        "icon": "gcp_monitoring",
+        "title": "Dashboards",
+        "sub": "Apigee + agent panels",
+        "label": "below"
+      },
+      {
+        "key": "slo",
+        "x": 1390,
+        "y": 340,
+        "icon": "gcp_monitoring",
+        "title": "SLOs",
+        "sub": "google_monitoring_slo",
+        "label": "below"
+      },
+      {
+        "key": "alert",
+        "x": 1390,
+        "y": 500,
+        "icon": "gcp_monitoring",
+        "title": "Alerting policies",
+        "sub": "notification channels",
+        "label": "below"
+      },
+      {
+        "key": "eval",
+        "x": 1390,
+        "y": 700,
+        "icon": "gcp_vertex",
+        "title": "Gen AI Eval",
+        "sub": "scheduled \u00b7 join by trace_id",
+        "label": "below"
+      }
+    ],
+    "groups": [
+      {
+        "label": "Google Cloud \u00b7 us-central1",
+        "dashed": false,
+        "nodes": [
+          "ae",
+          "gemini",
+          "kit",
+          "apigee",
+          "stub",
+          "vlog",
+          "trace",
+          "log",
+          "mon",
+          "bq",
+          "dash",
+          "slo",
+          "alert",
+          "eval"
+        ],
+        "pad": 38
+      },
+      {
+        "label": "Emitters",
+        "dashed": true,
+        "nodes": [
+          "ae",
+          "gemini",
+          "kit"
+        ],
+        "pad": 26
+      },
+      {
+        "label": "Egress + backends",
+        "dashed": true,
+        "nodes": [
+          "apigee",
+          "stub",
+          "vlog"
+        ],
+        "pad": 26
+      },
+      {
+        "label": "Telemetry sinks",
+        "dashed": true,
+        "nodes": [
+          "trace",
+          "log",
+          "mon",
+          "bq"
+        ],
+        "pad": 30
+      },
+      {
+        "label": "Dashboards \u00b7 alerts \u00b7 evals",
+        "dashed": true,
+        "nodes": [
+          "dash",
+          "slo",
+          "alert",
+          "eval"
+        ],
+        "pad": 26
+      }
+    ],
+    "edges": [
+      {
+        "s": "ae",
+        "d": "trace",
+        "kind": "sup",
+        "label": "1 gen_ai spans",
+        "n": "1",
+        "ss": "t",
+        "ds": "t",
+        "via": [
+          [
+            240,
+            200
+          ],
+          [
+            830,
+            200
+          ]
+        ]
+      },
+      {
+        "s": "apigee",
+        "d": "trace",
+        "kind": "sup",
+        "label": "2 traceparent",
+        "n": "2",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "stub",
+        "d": "trace",
+        "kind": "sup",
+        "label": "3 backend span",
+        "n": "3",
+        "ss": "r",
+        "ds": "bl",
+        "via": [
+          [
+            740,
+            500
+          ],
+          [
+            740,
+            360
+          ]
+        ]
+      },
+      {
+        "s": "gemini",
+        "d": "kit",
+        "kind": "sup",
+        "label": "usage",
+        "n": null,
+        "ss": "b",
+        "ds": "t",
+        "via": null
+      },
+      {
+        "s": "kit",
+        "d": "mon",
+        "kind": "sup",
+        "label": "4 token metric",
+        "n": "4",
+        "ss": "r",
+        "ds": "b",
+        "via": [
+          [
+            1010,
+            700
+          ]
+        ]
+      },
+      {
+        "s": "ae",
+        "d": "log",
+        "kind": "sup",
+        "label": "logs",
+        "n": null,
+        "ss": "b",
+        "ds": "l",
+        "via": [
+          [
+            340,
+            500
+          ]
+        ]
+      },
+      {
+        "s": "vlog",
+        "d": "bq",
+        "kind": "sup",
+        "label": "5 per-endpoint",
+        "n": "5",
+        "ss": "r",
+        "ds": "bl",
+        "via": [
+          [
+            1010,
+            700
+          ]
+        ]
+      },
+      {
+        "s": "apigee",
+        "d": "bq",
+        "kind": "sup",
+        "label": "6 analytics export",
+        "n": "6",
+        "ss": "b",
+        "ds": "l",
+        "via": [
+          [
+            640,
+            640
+          ]
+        ]
+      },
+      {
+        "s": "trace",
+        "d": "mon",
+        "kind": "sup",
+        "label": "latency",
+        "n": null,
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "mon",
+        "d": "dash",
+        "kind": "sup",
+        "label": "7 dashboards",
+        "n": "7",
+        "ss": "tr",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "mon",
+        "d": "slo",
+        "kind": "sup",
+        "label": "SLOs",
+        "n": null,
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "mon",
+        "d": "alert",
+        "kind": "sup",
+        "label": "alerts",
+        "n": null,
+        "ss": "br",
+        "ds": "l",
+        "via": [
+          [
+            1250,
+            500
+          ]
+        ]
+      },
+      {
+        "s": "trace",
+        "d": "eval",
+        "kind": "sup",
+        "label": "8 sampled traces",
+        "n": "8",
+        "ss": "b",
+        "ds": "l",
+        "via": [
+          [
+            830,
+            760
+          ],
+          [
+            1250,
+            760
+          ]
+        ]
+      },
+      {
+        "s": "eval",
+        "d": "bq",
+        "kind": "sup",
+        "label": "scores",
+        "n": null,
+        "ss": "t",
+        "ds": "br",
+        "via": null
+      }
+    ],
+    "notes": "Observability zoom. Three sinks (Trace/Monitoring/BigQuery) + Logging, fed by the runtime emitters and the egress plane; Monitoring fans out to dashboards/SLOs/alerts and Gen AI Eval joins scores by trace_id."
+  },
+  {
+    "key": "evaluation",
+    "title": "Evaluation plane \u2014 Gen AI Evaluation Service",
+    "subtitle": "The quality loop: a scheduled Cloud Run job reproduces 'online' eval \u2014 pull sampled traces, run the Gen AI Eval judges on Gemini, write scores joined by trace_id",
+    "desc": "The Vertex AI Gen AI Evaluation Service ships the judges (correctness / faithfulness / groundedness + trajectory / tool-selection) but runs batch/offline. The 'online' pattern is reproduced as a SCHEDULED Cloud Run job that pulls sampled traces from Cloud Trace and request-response rows from BigQuery, invokes the Gen AI Eval judges (on Gemini) over them, then writes scores back to BigQuery and Cloud Monitoring joined by trace_id. A grey loop-back edge carries eval findings into the Cloud Storage kb/ corpus and Vertex AI RAG Engine, closing the lifecycle. An offline CI eval gate runs the same judges on a golden set before deploy. Zooms in on M6 observability/evals; the live request spine and build tributary are in the end-to-end view.",
+    "size": {
+      "w": 1500,
+      "h": 820
+    },
+    "nodes": [
+      {
+        "key": "trace",
+        "x": 90,
+        "y": 330,
+        "icon": "gcp_monitoring",
+        "title": "Cloud Trace",
+        "sub": "gen_ai spans \u00b7 sampled",
+        "label": "below"
+      },
+      {
+        "key": "bqlog",
+        "x": 90,
+        "y": 510,
+        "icon": "gcp_bigquery",
+        "title": "BigQuery",
+        "sub": "request-response logs",
+        "label": "below"
+      },
+      {
+        "key": "sched",
+        "x": 330,
+        "y": 420,
+        "icon": "gcp_run",
+        "title": "Cloud Scheduler",
+        "sub": "cron trigger",
+        "label": "below"
+      },
+      {
+        "key": "job",
+        "x": 600,
+        "y": 420,
+        "icon": "gcp_run",
+        "title": "Eval job",
+        "sub": "Cloud Run \u00b7 scheduled",
+        "label": "below"
+      },
+      {
+        "key": "evalsvc",
+        "x": 880,
+        "y": 330,
+        "icon": "gcp_vertex",
+        "title": "Gen AI Eval",
+        "sub": "judges \u00b7 batch/offline",
+        "label": "below"
+      },
+      {
+        "key": "judge",
+        "x": 880,
+        "y": 540,
+        "icon": "gcp_vertex",
+        "title": "Gemini judge",
+        "sub": "scores each metric",
+        "label": "below"
+      },
+      {
+        "key": "bqscore",
+        "x": 1180,
+        "y": 330,
+        "icon": "gcp_bigquery",
+        "title": "BigQuery",
+        "sub": "scores \u00b7 by trace_id",
+        "label": "below"
+      },
+      {
+        "key": "mon",
+        "x": 1180,
+        "y": 510,
+        "icon": "gcp_monitoring",
+        "title": "Cloud Monitoring",
+        "sub": "quality SLOs \u00b7 alerts",
+        "label": "below"
+      },
+      {
+        "key": "gcs",
+        "x": 1180,
+        "y": 690,
+        "icon": "gcp_gcs",
+        "title": "Cloud Storage",
+        "sub": "kb/ policy docs",
+        "label": "below"
+      },
+      {
+        "key": "rag",
+        "x": 880,
+        "y": 690,
+        "icon": "gcp_vertex",
+        "title": "RAG Engine",
+        "sub": "re-ingest corpus",
+        "label": "below"
+      },
+      {
+        "key": "github",
+        "x": 90,
+        "y": 140,
+        "icon": "github",
+        "title": "GitHub mono-repo",
+        "sub": "golden eval set",
+        "label": "below"
+      },
+      {
+        "key": "gha",
+        "x": 330,
+        "y": 140,
+        "icon": "ghactions",
+        "title": "GitHub Actions",
+        "sub": "WIF \u00b7 path-filtered",
+        "label": "below"
+      },
+      {
+        "key": "gate",
+        "x": 600,
+        "y": 140,
+        "icon": "gcp_vertex",
+        "title": "CI eval gate",
+        "sub": "offline \u00b7 pre-deploy",
+        "label": "below"
+      },
+      {
+        "key": "ae",
+        "x": 880,
+        "y": 140,
+        "icon": "gcp_vertex",
+        "title": "Agent Engine",
+        "sub": "deploy if pass",
+        "label": "below"
+      }
+    ],
+    "groups": [
+      {
+        "label": "Google Cloud \u00b7 us-central1",
+        "dashed": false,
+        "nodes": [
+          "trace",
+          "bqlog",
+          "sched",
+          "job",
+          "evalsvc",
+          "judge",
+          "bqscore",
+          "mon",
+          "gcs",
+          "rag",
+          "github",
+          "gha",
+          "gate",
+          "ae"
+        ],
+        "pad": 38
+      },
+      {
+        "label": "Online eval \u2014 scheduled job",
+        "dashed": true,
+        "nodes": [
+          "sched",
+          "job",
+          "evalsvc",
+          "judge"
+        ],
+        "pad": 26
+      },
+      {
+        "label": "Scores",
+        "dashed": true,
+        "nodes": [
+          "bqscore",
+          "mon"
+        ],
+        "pad": 24
+      },
+      {
+        "label": "CI eval gate",
+        "dashed": true,
+        "nodes": [
+          "gha",
+          "gate"
+        ],
+        "pad": 24
+      }
+    ],
+    "edges": [
+      {
+        "s": "sched",
+        "d": "job",
+        "kind": "req",
+        "label": "1 fire",
+        "n": "1",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "trace",
+        "d": "job",
+        "kind": "req",
+        "label": "2 pull traces",
+        "n": "2",
+        "ss": "r",
+        "ds": "tl",
+        "via": [
+          [
+            430,
+            330
+          ]
+        ]
+      },
+      {
+        "s": "bqlog",
+        "d": "job",
+        "kind": "req",
+        "label": "3 pull req-resp",
+        "n": "3",
+        "ss": "r",
+        "ds": "bl",
+        "via": [
+          [
+            430,
+            510
+          ]
+        ]
+      },
+      {
+        "s": "job",
+        "d": "evalsvc",
+        "kind": "req",
+        "label": "4 run judges",
+        "n": "4",
+        "ss": "tr",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "evalsvc",
+        "d": "judge",
+        "kind": "sup",
+        "label": "score",
+        "n": null,
+        "ss": "b",
+        "ds": "t",
+        "via": null
+      },
+      {
+        "s": "evalsvc",
+        "d": "bqscore",
+        "kind": "req",
+        "label": "5 scores",
+        "n": "5",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "evalsvc",
+        "d": "mon",
+        "kind": "req",
+        "label": "6 SLO metric",
+        "n": "6",
+        "ss": "br",
+        "ds": "l",
+        "via": [
+          [
+            1080,
+            510
+          ]
+        ]
+      },
+      {
+        "s": "evalsvc",
+        "d": "rag",
+        "kind": "sup",
+        "label": "findings \u2192 kb",
+        "n": null,
+        "ss": "b",
+        "ds": "t",
+        "via": null
+      },
+      {
+        "s": "rag",
+        "d": "gcs",
+        "kind": "sup",
+        "label": "re-ingest",
+        "n": null,
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "github",
+        "d": "gha",
+        "kind": "req",
+        "label": "push",
+        "n": null,
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "gha",
+        "d": "gate",
+        "kind": "req",
+        "label": "golden run",
+        "n": null,
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "gate",
+        "d": "ae",
+        "kind": "id",
+        "label": "pass \u2192 deploy",
+        "n": null,
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      }
+    ],
+    "notes": "Evaluation plane. Three bands: CI eval gate (top), the scheduled online-eval job (middle), scores + loop-back to corpus (right/bottom)."
+  },
+  {
+    "key": "devops",
+    "title": "DevOps / CI-CD plane \u2014 GitHub Actions \u00b7 WIF \u00b7 Terraform",
+    "subtitle": "How vertex-demo ships: a six-folder mono-repo through path-filtered GitHub Actions, keyless WIF auth, and Terraform apply \u2014 with post-apply scripts standing up the surfaces Terraform does not model",
+    "desc": "The mono-repo (knowledge, lib, agent, stubs, infra, app) lives on GitHub. A push triggers path-filtered GitHub Actions, which authenticate to Google Cloud via Workload Identity Federation (keyless, CEL conditions on repo/ref/environment) and run Terraform (hashicorp/google + google-beta, GCS backend with native locking) apply. Terraform provisions the native stack; five surfaces with no Terraform resource are stood up by post-apply scripts: the RAG corpus, the Agent Engine deploy (with PSC-I), the Apigee proxy bundles, the Entra registrations, and the Snowflake External OAuth integration. Stub images are built linux/amd64 by Cloud Build/buildx into Artifact Registry. Production deploys are gated by GitHub Environments. The agent_kit library ships to Agent Engine alongside the agent package.",
+    "size": {
+      "w": 1680,
+      "h": 860
+    },
+    "nodes": [
+      {
+        "key": "github",
+        "x": 90,
+        "y": 340,
+        "icon": "github",
+        "title": "GitHub mono-repo",
+        "sub": "knowledge\u00b7lib\u00b7agent\u00b7stubs\u00b7infra\u00b7app",
+        "label": "below"
+      },
+      {
+        "key": "env",
+        "x": 360,
+        "y": 150,
+        "icon": "github",
+        "title": "GitHub Environments",
+        "sub": "prod gate \u00b7 approval",
+        "label": "right"
+      },
+      {
+        "key": "gha",
+        "x": 360,
+        "y": 340,
+        "icon": "ghactions",
+        "title": "GitHub Actions",
+        "sub": "path-filtered workflows",
+        "label": "below"
+      },
+      {
+        "key": "wif",
+        "x": 620,
+        "y": 340,
+        "icon": "gcp_iam",
+        "title": "Workload Identity Fed",
+        "sub": "keyless \u00b7 CEL repo/ref/env",
+        "label": "below"
+      },
+      {
+        "key": "tf",
+        "x": 870,
+        "y": 340,
+        "icon": "terraform",
+        "title": "Terraform",
+        "sub": "google + google-beta \u00b7 GCS lock",
+        "label": "below"
+      },
+      {
+        "key": "gcp",
+        "x": 1180,
+        "y": 150,
+        "icon": "gcp_vpc",
+        "title": "Native GCP stack",
+        "sub": "VPC\u00b7PSC\u00b7SAs\u00b7buckets\u00b7SLOs",
+        "label": "right"
+      },
+      {
+        "key": "build",
+        "x": 870,
+        "y": 560,
+        "icon": "gcp_build",
+        "title": "Cloud Build \u00b7 buildx",
+        "sub": "stub images \u00b7 linux/amd64",
+        "label": "below"
+      },
+      {
+        "key": "ar",
+        "x": 1180,
+        "y": 560,
+        "icon": "gcp_gcr",
+        "title": "Artifact Registry",
+        "sub": "on-push scan \u00b7 by digest",
+        "label": "below"
+      },
+      {
+        "key": "kit",
+        "x": 1340,
+        "y": 560,
+        "icon": "python",
+        "title": "agent_kit",
+        "sub": "ships with agent package",
+        "label": "below"
+      },
+      {
+        "key": "rag",
+        "x": 1180,
+        "y": 340,
+        "icon": "gcp_vertex",
+        "title": "RAG corpus",
+        "sub": "post-apply \u00b7 SDK import",
+        "label": "below"
+      },
+      {
+        "key": "ae",
+        "x": 1180,
+        "y": 430,
+        "icon": "gcp_vertex",
+        "title": "Agent Engine deploy",
+        "sub": "post-apply \u00b7 PSC-I",
+        "label": "right"
+      },
+      {
+        "key": "apigee",
+        "x": 1180,
+        "y": 720,
+        "icon": "gcp_apigee",
+        "title": "Apigee proxy import",
+        "sub": "post-apply \u00b7 3 bundles",
+        "label": "below"
+      },
+      {
+        "key": "entra",
+        "x": 1500,
+        "y": 470,
+        "icon": "entra",
+        "title": "Entra registrations",
+        "sub": "post-apply \u00b7 app + scope",
+        "label": "below"
+      },
+      {
+        "key": "snow",
+        "x": 1500,
+        "y": 660,
+        "icon": "snowflake",
+        "title": "Snowflake Ext OAuth",
+        "sub": "post-apply \u00b7 upn \u2192 user",
+        "label": "below"
+      }
+    ],
+    "groups": [
+      {
+        "label": "Google Cloud \u00b7 us-central1",
+        "dashed": false,
+        "nodes": [
+          "wif",
+          "tf",
+          "gcp",
+          "build",
+          "ar",
+          "kit",
+          "rag",
+          "ae",
+          "apigee"
+        ],
+        "pad": 38
+      },
+      {
+        "label": "Build & publish",
+        "dashed": true,
+        "nodes": [
+          "build",
+          "ar"
+        ],
+        "pad": 22
+      }
+    ],
+    "edges": [
+      {
+        "s": "github",
+        "d": "gha",
+        "kind": "req",
+        "label": "1 push",
+        "n": "1",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "env",
+        "d": "gha",
+        "kind": "id",
+        "label": "prod approval",
+        "n": null,
+        "ss": "b",
+        "ds": "t",
+        "via": null
+      },
+      {
+        "s": "gha",
+        "d": "wif",
+        "kind": "id",
+        "label": "2 federate",
+        "n": "2",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "wif",
+        "d": "tf",
+        "kind": "req",
+        "label": "3 impersonate",
+        "n": "3",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "tf",
+        "d": "gcp",
+        "kind": "req",
+        "label": "4 apply",
+        "n": "4",
+        "ss": "t",
+        "ds": "l",
+        "via": [
+          [
+            1010,
+            150
+          ]
+        ]
+      },
+      {
+        "s": "gha",
+        "d": "build",
+        "kind": "req",
+        "label": "5 build",
+        "n": "5",
+        "ss": "b",
+        "ds": "l",
+        "via": [
+          [
+            360,
+            560
+          ]
+        ]
+      },
+      {
+        "s": "build",
+        "d": "ar",
+        "kind": "req",
+        "label": "6 push",
+        "n": "6",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "tf",
+        "d": "rag",
+        "kind": "sup",
+        "label": "7a corpus",
+        "n": "7a",
+        "ss": "r",
+        "ds": "l",
+        "via": null
+      },
+      {
+        "s": "tf",
+        "d": "ae",
+        "kind": "sup",
+        "label": "7b deploy",
+        "n": "7b",
+        "ss": "br",
+        "ds": "l",
+        "via": [
+          [
+            980,
+            430
+          ]
+        ]
+      },
+      {
+        "s": "tf",
+        "d": "apigee",
+        "kind": "sup",
+        "label": "7c import",
+        "n": "7c",
+        "ss": "br",
+        "ds": "l",
+        "via": [
+          [
+            1010,
+            720
+          ]
+        ]
+      },
+      {
+        "s": "tf",
+        "d": "entra",
+        "kind": "sup",
+        "label": "7d register",
+        "n": "7d",
+        "ss": "br",
+        "ds": "l",
+        "via": [
+          [
+            1045,
+            470
+          ]
+        ]
+      },
+      {
+        "s": "tf",
+        "d": "snow",
+        "kind": "sup",
+        "label": "7e oauth",
+        "n": "7e",
+        "ss": "br",
+        "ds": "l",
+        "via": [
+          [
+            1075,
+            660
+          ]
+        ]
+      },
+      {
+        "s": "kit",
+        "d": "ae",
+        "kind": "id",
+        "label": "extra_packages",
+        "n": null,
+        "ss": "t",
+        "ds": "br",
+        "via": [
+          [
+            1340,
+            470
+          ]
+        ]
+      },
+      {
+        "s": "ar",
+        "d": "gcp",
+        "kind": "sup",
+        "label": "by digest",
+        "n": null,
+        "ss": "t",
+        "ds": "b",
+        "via": null
+      }
+    ],
+    "notes": "DevOps plane. Spine 1-4: push -> Actions -> WIF -> Terraform apply. Build tributary 5-6. Post-apply fan-out 7a-7e for the surfaces with no TF resource; entra + snow sit outside the Google Cloud zone."
+  }
+]

@@ -48,4 +48,6 @@ pipeline stage. Decisions are in [`docs/decisions.md`](docs/decisions.md) and
 - **Prefer managed GCP services / declarative config over custom code** (each folder restates this).
   Push fine-grained authz down to the system of record. Centralize governance in Apigee.
 - Comments state the code's *current* what/why/how — never how it got there.
+- **Architecture diagrams are generated** from `docs/architecture/specs.json` by the
+  `architecture-skill` renderer — edit the spec and re-run; never hand-edit the `.svg`/`.png`/`.drawio`.
 - Branch off `main`; conventional commit subjects (`feat(agent):`, `feat(lib):`, `docs:`, `chore:`).

@@ -2,7 +2,9 @@
 
 A reference for what each part of the system is and how it works. The *why* behind the
 load-bearing choices is in [`decisions.md`](decisions.md) and [`adr/`](adr/); the build sequence is
-in [`build-plan.md`](build-plan.md). This document is self-contained.
+in [`build-plan.md`](build-plan.md). This document is self-contained. Visual diagrams of every plane
+live in [`architecture/`](architecture/) — start with the
+[end-to-end lifecycle](architecture/end-to-end.md).
 
 ## Overview
 

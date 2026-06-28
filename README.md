@@ -13,7 +13,9 @@ SAP / order-actions, all behind one Apigee plane.
 > **runtime:** Vertex AI Agent Engine · **data:** Snowflake + Cortex Analyst · **gateway:** Apigee
 > single governed egress plane (managed OBO via `ServiceCallout`) · **authz:** delegated to Snowflake RLS.
 > Design docs: [`docs/architecture.md`](docs/architecture.md) ·
-> [`docs/decisions.md`](docs/decisions.md) · [`docs/adr/`](docs/adr/) · [`docs/build-plan.md`](docs/build-plan.md).
+> [`docs/decisions.md`](docs/decisions.md) · [`docs/adr/`](docs/adr/) · [`docs/build-plan.md`](docs/build-plan.md) ·
+> [`docs/architecture/`](docs/architecture/) (nine architecture diagrams — start with the
+> [end-to-end lifecycle](docs/architecture/end-to-end.md)).
 > **Configuration is entirely via environment variables** (GitHub Variables/Secrets in CI) — nothing
 > environment-specific is hardcoded. See [Configuration](#configuration) and [`.env.example`](.env.example).
 
