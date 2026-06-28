@@ -1,0 +1,11 @@
+<AssignMessage name="AM-StripUserAuth">
+  <!-- The user JWT was only a coarse gate (VerifyJWT). SAP is called on the gateway identity, so the
+       user token must NOT reach the backend; remove it. The GoogleIDToken authentication on the
+       target then sets the Authorization header to the gateway's Google OIDC token. -->
+  <Remove>
+    <Headers>
+      <Header name="Authorization"/>
+    </Headers>
+  </Remove>
+  <AssignTo createNew="false" type="request"/>
+</AssignMessage>

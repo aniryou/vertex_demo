@@ -1,0 +1,8 @@
+<ExtractVariables name="EV-OBOToken">
+  <Source>oboResponse</Source>
+  <JSONPayload>
+    <Variable name="access_token"><JSONPath>$.access_token</JSONPath></Variable>
+  </JSONPayload>
+  <VariablePrefix>obo</VariablePrefix>
+  <IgnoreUnresolvedVariables>false</IgnoreUnresolvedVariables>
+</ExtractVariables>

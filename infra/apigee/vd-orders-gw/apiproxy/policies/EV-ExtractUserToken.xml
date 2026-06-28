@@ -1,0 +1,8 @@
+<ExtractVariables name="EV-ExtractUserToken">
+  <Source>request</Source>
+  <Header name="Authorization">
+    <Pattern ignoreCase="true">Bearer {user_token}</Pattern>
+  </Header>
+  <VariablePrefix>auth</VariablePrefix>
+  <IgnoreUnresolvedVariables>false</IgnoreUnresolvedVariables>
+</ExtractVariables>

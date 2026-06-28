@@ -1,0 +1,14 @@
+<TargetEndpoint name="default">
+  <HTTPTargetConnection>
+    <!-- Gateway identity: Apigee mints a Google OIDC ID token (aud = the Cloud Run service URL)
+         from the proxy's deployment service account (vd-apigee-proxy) and sets it as the bearer.
+         The IAM-gated SAP stub validates it via Cloud Run IAM (run.invoker). proxy.pathsuffix
+         (e.g. /credit-status/C-002) is appended to the URL. -->
+    <Authentication>
+      <GoogleIDToken>
+        <Audience>__SAP_STUB_URL__</Audience>
+      </GoogleIDToken>
+    </Authentication>
+    <URL>__SAP_STUB_URL__</URL>
+  </HTTPTargetConnection>
+</TargetEndpoint>

@@ -1,0 +1,16 @@
+[project]
+name = "order-triage"
+version = "0.1.0"
+description = "vertex-demo order-triage agent (Google ADK on Vertex AI Agent Engine)"
+requires-python = ">=3.11"
+dependencies = [
+  "google-adk>=2.0,<3",
+  "google-cloud-aiplatform>=1.150",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/order_triage"]

@@ -1,0 +1,35 @@
+# Secrets & local config (the single root config file, mirroring bedrock-demo)
+.env
+.env.*
+!.env.example
+
+# Session-internal build record — never publish (regenerate locally if needed)
+docs/handover.md
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+
+# GCP / credentials
+*-key.json
+application_default_credentials.json
+adc.json
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

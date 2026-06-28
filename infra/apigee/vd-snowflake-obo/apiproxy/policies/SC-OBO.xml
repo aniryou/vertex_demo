@@ -1,0 +1,12 @@
+<ServiceCallout name="SC-OBO">
+  <Request variable="oboRequest">
+    <Set>
+      <Verb>POST</Verb>
+      <Payload contentType="application/x-www-form-urlencoded">grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&amp;client_id=__ENTRA_AGENT_APP_ID__&amp;client_secret={private.entra_client_secret}&amp;assertion={auth.user_token}&amp;scope=api://__ENTRA_SNOWFLAKE_APP_ID__/session:role-any&amp;requested_token_use=on_behalf_of</Payload>
+    </Set>
+  </Request>
+  <Response>oboResponse</Response>
+  <HTTPTargetConnection>
+    <URL>https://login.microsoftonline.com/__ENTRA_TENANT_ID__/oauth2/v2.0/token</URL>
+  </HTTPTargetConnection>
+</ServiceCallout>

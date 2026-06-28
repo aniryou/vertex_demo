@@ -1,0 +1,9 @@
+<VerifyJWT name="VerifyJWT-User">
+  <Algorithm>RS256</Algorithm>
+  <Source>auth.user_token</Source>
+  <PublicKey>
+    <JWKS uri="https://login.microsoftonline.com/__ENTRA_TENANT_ID__/discovery/v2.0/keys"/>
+  </PublicKey>
+  <Issuer>https://sts.windows.net/__ENTRA_TENANT_ID__/</Issuer>
+  <Audience>api://__ENTRA_AGENT_APP_ID__</Audience>
+</VerifyJWT>

@@ -1,0 +1,4 @@
+<APIProxy name="vd-snowflake-obo">
+  <DisplayName>vd-snowflake-obo</DisplayName>
+  <Description>Centralized OBO: validate Entra user JWT, exchange on-behalf-of for a Snowflake-scoped token, forward to the Cloud Run snowflake stub. Agent carries no token code.</Description>
+</APIProxy>

@@ -1,0 +1,14 @@
+<TargetEndpoint name="default">
+  <HTTPTargetConnection>
+    <!-- Gateway identity: Apigee mints a Google OIDC ID token (aud = the Cloud Run service URL)
+         from the proxy's deployment service account (vd-apigee-proxy) and sets it as the bearer.
+         The IAM-gated order-actions stub validates it via Cloud Run IAM (run.invoker).
+         proxy.pathsuffix (e.g. /orders/O-1003/flag) is appended to the URL. -->
+    <Authentication>
+      <GoogleIDToken>
+        <Audience>__ORDERS_STUB_URL__</Audience>
+      </GoogleIDToken>
+    </Authentication>
+    <URL>__ORDERS_STUB_URL__</URL>
+  </HTTPTargetConnection>
+</TargetEndpoint>

@@ -1,0 +1,6 @@
+<TargetEndpoint name="default">
+  <HTTPTargetConnection>
+    <!-- Public, app-enforced-OBO Cloud Run snowflake stub. The proxy.pathsuffix (/ask) is appended. -->
+    <URL>__SNOWFLAKE_STUB_URL__</URL>
+  </HTTPTargetConnection>
+</TargetEndpoint>

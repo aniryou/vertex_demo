@@ -1,0 +1,9 @@
+<AssignMessage name="AM-SetBearer">
+  <Set>
+    <Headers>
+      <Header name="Authorization">Bearer {obo.access_token}</Header>
+    </Headers>
+  </Set>
+  <!-- The user JWT carried the inbound auth; replace it with the OBO (Snowflake-scoped) token. -->
+  <AssignTo createNew="false" type="request"/>
+</AssignMessage>

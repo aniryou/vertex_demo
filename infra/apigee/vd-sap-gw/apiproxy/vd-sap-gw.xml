@@ -1,0 +1,4 @@
+<APIProxy name="vd-sap-gw">
+  <DisplayName>vd-sap-gw</DisplayName>
+  <Description>Gateway-identity egress for the SAP credit stub: validate the Entra user JWT (coarse gate), strip it, then call the IAM-gated Cloud Run SAP stub on the gateway identity via a GoogleIDToken (no OBO, no per-user RBAC).</Description>
+</APIProxy>
