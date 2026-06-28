@@ -1,12 +1,22 @@
 # CLAUDE.md — agent/
 
-Google ADK agent on Vertex AI Agent Engine. See [`README.md`](README.md) and the root
+Google ADK agent on Vertex AI Agent Engine — a **thin consumer of `agent_kit`** (`../lib`). It
+**owns its assembly** (the `LlmAgent`, the tool surface, and all config) and calls `kit.*` helpers
+for the agent-agnostic plumbing (Apigee egress, the session-state JWT read, RAG retrieval). See
+[`README.md`](README.md), [`../lib/README.md`](../lib/README.md), and the root
 [`../CLAUDE.md`](../CLAUDE.md) for cross-folder invariants.
 
 > **Status: built.** See [`../docs/build-plan.md`](../docs/build-plan.md) M2.
 
 ## Operating notes
 
+- **Composes `agent_kit`.** The transport — `kit.call_apigee`, `kit.user_jwt`, `kit.rag_retrieve` —
+  lives in `../lib`. The functions in `tools.py` are the **per-agent surface**: their names +
+  docstrings drive the ADK function-calling schema, and they read `config` to pass values into the
+  helpers. Configuration decisions stay here; the lib makes none.
+- **Deploy ships the lib.** Agent Engine has no editable path install, so
+  `scripts/deploy_agent_engine.py` stages both `order_triage` and `agent_kit` as `extra_packages`;
+  `agent_kit`'s only third-party dep (`google-cloud-aiplatform`) is already in `requirements.txt`.
 - **No `@tool` decorator in ADK Python** — pass plain functions in `tools=[...]`; ADK auto-wraps as
   `FunctionTool`. Backend tools come from a fixed `OpenAPIToolset` (base URL = Apigee).
 - **Zero token code.** The agent forwards the user JWT as the bearer to Apigee; Apigee brokers OBO.

@@ -7,13 +7,15 @@ only covers what spans folders.
 | Folder | What it is | Folder brief |
 |---|---|---|
 | `knowledge/` | ontology + skills + KB (source of truth) → GCS + Vertex AI RAG Engine | `knowledge/CLAUDE.md` |
-| `agent/` | Google ADK agent on Vertex AI Agent Engine (Gemini) | `agent/CLAUDE.md` |
+| `lib/` | `agent_kit` — agent-agnostic ADK + Vertex toolkit (consumed by `agent/`) | `lib/CLAUDE.md` |
+| `agent/` | Google ADK agent on Vertex AI Agent Engine (Gemini); thin `agent_kit` consumer | `agent/CLAUDE.md` |
 | `stubs/` | 3 FastAPI tool services on Cloud Run (private, behind Apigee) | `stubs/CLAUDE.md` |
 | `infra/` | Terraform (google provider) + the Apigee egress gateway | `infra/CLAUDE.md` |
 | `app/` | FastAPI Entra sign-in client (the demo driver) | `app/CLAUDE.md` |
 
 The pipeline: **knowledge → agent → infra → live**, with **stubs** as the tool backends and **app**
-driving the deployed runtime. Decisions are in [`docs/decisions.md`](docs/decisions.md) and
+driving the deployed runtime; **lib/** (`agent_kit`) is the shared toolkit `agent/` consumes, not a
+pipeline stage. Decisions are in [`docs/decisions.md`](docs/decisions.md) and
 [`docs/adr/`](docs/adr/); the build sequence is in [`docs/build-plan.md`](docs/build-plan.md).
 
 > **Status: built (M0–M4 on GCP); app/ (M5) and M6 are follow-ups.** See
@@ -46,4 +48,4 @@ driving the deployed runtime. Decisions are in [`docs/decisions.md`](docs/decisi
 - **Prefer managed GCP services / declarative config over custom code** (each folder restates this).
   Push fine-grained authz down to the system of record. Centralize governance in Apigee.
 - Comments state the code's *current* what/why/how — never how it got there.
-- Branch off `main`; conventional commit subjects (`feat(agent):`, `docs:`, `chore:`).
+- Branch off `main`; conventional commit subjects (`feat(agent):`, `feat(lib):`, `docs:`, `chore:`).

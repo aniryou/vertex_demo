@@ -22,8 +22,9 @@ SAP / order-actions, all behind one Apigee plane.
 An analyst asks the agent to triage an order. The agent reads orders and customers from Snowflake,
 checks SAP credit, retrieves the relevant policy from a knowledge base, and flags risky orders.
 Every back-office call is brokered **on behalf of the signed-in user** (Entra → Snowflake OBO), so
-warehouse RBAC/RLS decides what each user sees. The system is organized as a 5-folder pipeline
-(`knowledge → agent → stubs → infra → app`).
+warehouse RBAC/RLS decides what each user sees. The system is organized as a five-stage pipeline
+(`knowledge → agent → stubs → infra → app`) plus a shared `lib/` toolkit (`agent_kit`) the agent
+consumes.
 
 ## How it works
 
@@ -68,7 +69,8 @@ bypassed, and Apigee is the single pane for analytics + tracing.
 ```text
 vertex-demo/
 ├── knowledge/   # ontology + skills + KB → Cloud Storage + Vertex AI RAG Engine
-├── agent/       # Google ADK agent on Vertex AI Agent Engine (Gemini); tools call Apigee
+├── lib/         # agent_kit — agent-agnostic ADK + Vertex toolkit (Apigee, identity, RAG)
+├── agent/       # Google ADK agent on Vertex AI Agent Engine (Gemini); thin agent_kit consumer
 ├── stubs/       # FastAPI tool services on Cloud Run (private; behind Apigee)
 ├── infra/       # Terraform (google provider) + the Apigee egress gateway bundles + scripts
 ├── app/         # FastAPI Entra sign-in client (the demo driver)

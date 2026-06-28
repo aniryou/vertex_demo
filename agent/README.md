@@ -34,10 +34,15 @@ streams a triage result. Knowledge (skills + `ontology.compiled.json`) is **bake
 
 ```text
 agent/
-├── src/order_triage/   # agent.py, tools.py (→ Apigee + RAG), config.py
+├── src/order_triage/   # agent.py, tools.py (→ Apigee + RAG via agent_kit), config.py
 ├── scripts/            # run_local.py, deploy_agent_engine.py, test_deployed_apigee.py
-├── pyproject.toml
+├── pyproject.toml      # depends on agent-kit (../lib) via a uv path source
 └── (Dockerfile optional — Agent Engine deploys from source)
 ```
+
+This agent is a **thin consumer of [`agent_kit`](../lib/README.md)** (`../lib`): `tools.py` calls
+`kit.call_apigee` / `kit.user_jwt` / `kit.rag_retrieve` for the transport and owns only the
+per-agent tool surface (names + docstrings → the ADK schema) and config. The deploy script ships
+`agent_kit` to Agent Engine alongside `order_triage` as `extra_packages`.
 
 Knowledge (skills + `ontology.compiled.json` + bindings) is baked in from `../knowledge` at build time.

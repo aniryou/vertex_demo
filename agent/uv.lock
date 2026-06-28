@@ -8,6 +8,22 @@ resolution-markers = [
 ]
 
 [[package]]
+name = "agent-kit"
+version = "0.1.0"
+source = { editable = "../lib" }
+dependencies = [
+    { name = "google-cloud-aiplatform" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "google-cloud-aiplatform", specifier = ">=1.150" },
+    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
+    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.6.0" },
+]
+provides-extras = ["dev"]
+
+[[package]]
 name = "aiosqlite"
 version = "0.22.1"
 source = { registry = "https://pypi.org/simple" }
@@ -812,12 +828,14 @@ name = "order-triage"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "agent-kit" },
     { name = "google-adk" },
     { name = "google-cloud-aiplatform" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "agent-kit", editable = "../lib" },
     { name = "google-adk", specifier = ">=2.0,<3" },
     { name = "google-cloud-aiplatform", specifier = ">=1.150" },
 ]

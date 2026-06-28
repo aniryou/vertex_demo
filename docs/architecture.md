@@ -30,12 +30,14 @@ are ingested into a managed RAG corpus and retrieved at runtime.
 
 ## Repository shape
 
-Five folders form a pipeline; each is a stage that hands off to the next.
+Five folders form a pipeline; each is a stage that hands off to the next. A sixth folder, `lib/`,
+is a shared toolkit the agent consumes (not a pipeline stage).
 
 | Folder | Role | Stack |
 |---|---|---|
 | `knowledge/` | Ontology + skills + KB policy docs; the authoring + validation gate | Cloud Storage + Vertex AI RAG Engine; pure-Python `pyyaml`/`jsonschema` build |
-| `agent/` | The reasoning loop, tools, memory, guardrail, runtime entrypoint | Google ADK on Vertex AI Agent Engine; Gemini 2.5 Flash-Lite; Memory Bank + Sessions; Model Armor |
+| `lib/` | `agent_kit` — the agent-agnostic plumbing the agent reuses (Apigee egress client, session-state JWT read, RAG retrieval) | Python toolkit; pure helpers, no control flow or config; `google-cloud-aiplatform` (lazy) |
+| `agent/` | The reasoning loop, tools, memory, guardrail, runtime entrypoint (a thin `agent_kit` consumer) | Google ADK on Vertex AI Agent Engine; Gemini 2.5 Flash-Lite; Memory Bank + Sessions; Model Armor |
 | `stubs/` | SAP / order-actions / Snowflake tool backends | Cloud Run (FastAPI under `uvicorn`); Secret Manager |
 | `infra/` | Terraform core + the Apigee egress gateway + provisioning scripts | `hashicorp/google` + `google-beta`, GCS backend, WIF for CI; Apigee X |
 | `app/` | The demo driver: signs the user in and streams from the agent | Cloud Run + Artifact Registry + Cloud Build |
@@ -48,6 +50,11 @@ The agent is a Google **ADK** `LlmAgent` (`FunctionTool` / `OpenAPIToolset` + `R
 deployed to **Vertex AI Agent Engine**, the managed runtime. Agent Engine deploys from Python source
 (the Dockerfile is optional) and makes Sessions, Memory Bank, and tracing turnkey. It bills only
 active runtime — no idle cost. Use the GA import `from vertexai import agent_engines`.
+
+The agent-agnostic plumbing — the Apigee egress client, the session-state user-JWT read, and RAG
+retrieval — lives in the shared **`lib/agent_kit`** toolkit (pure helpers, no control flow or
+config). The agent owns its assembly (the `LlmAgent`, its tool functions, and all config) and calls
+those helpers; the deploy ships `agent_kit` to the engine alongside the agent package.
 
 The runtime's own principal is the **agent service account**, not the end user, so there is **no
 inbound user-JWT authorizer** at the runtime. The user JWT is instead validated where it is consumed

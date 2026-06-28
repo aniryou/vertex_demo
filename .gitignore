@@ -1,4 +1,4 @@
-# Secrets & local config (the single root config file, mirroring bedrock-demo)
+# Secrets & local config (the single root config file)
 .env
 .env.*
 !.env.example

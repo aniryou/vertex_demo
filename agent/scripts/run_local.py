@@ -12,7 +12,9 @@ os.environ.setdefault("GOOGLE_GENAI_USE_VERTEXAI", "TRUE")
 # Set GOOGLE_CLOUD_PROJECT in your env (or root .env) before running.
 os.environ.setdefault("GOOGLE_CLOUD_LOCATION", "us-central1")
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
+# order_triage consumes agent_kit (../../lib); put both src roots on the path.
+_ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(_ROOT / "agent" / "src"), str(_ROOT / "lib" / "src")]
 
 from google.adk.runners import Runner  # noqa: E402
 from google.adk.sessions import InMemorySessionService  # noqa: E402

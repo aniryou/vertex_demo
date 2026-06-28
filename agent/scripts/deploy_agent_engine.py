@@ -16,7 +16,9 @@ to `package_spec`, and PSC-I cannot be PATCHed onto a deployed engine. So: creat
 """
 import os
 import pathlib
+import shutil
 import sys
+import tempfile
 
 import vertexai
 from vertexai import agent_engines
@@ -28,13 +30,16 @@ STAGING = os.environ.get("STAGING_BUCKET", "")  # e.g. gs://<project-id>-vertex-
 ENGINE = os.environ.get("AGENT_ENGINE_ID")  # full resource name to update; unset ⇒ create
 NETWORK_ATTACHMENT = os.environ.get("AE_NETWORK_ATTACHMENT", "vd-ae-psc-na")
 
-SRC = pathlib.Path(__file__).resolve().parents[1] / "src"
-sys.path.insert(0, str(SRC))
+AGENT_SRC = pathlib.Path(__file__).resolve().parents[1] / "src"
+LIB_SRC = pathlib.Path(__file__).resolve().parents[2] / "lib" / "src"
+# order_triage is a thin consumer of agent_kit (../lib): both must be importable here (to build
+# the AdkApp) and shipped to the engine (below).
+sys.path[:0] = [str(AGENT_SRC), str(LIB_SRC)]
 from order_triage import root_agent  # noqa: E402
 
 REQUIREMENTS = [
     line.strip()
-    for line in (SRC / "order_triage" / "requirements.txt").read_text().splitlines()
+    for line in (AGENT_SRC / "order_triage" / "requirements.txt").read_text().splitlines()
     if line.strip() and not line.startswith("#")
 ]
 
@@ -42,17 +47,21 @@ REQUIREMENTS = [
 def main() -> None:
     vertexai.init(project=PROJECT, location=LOCATION, staging_bucket=STAGING)
     app = AdkApp(agent=root_agent, enable_tracing=True)
-    # cloudpickle serializes root_agent by reference (order_triage.*), so the package must be
-    # importable as `order_triage` on the engine. extra_packages preserves paths RELATIVE to CWD,
-    # so chdir into src and pass the package by its relative name (an absolute path lands wrong →
-    # "No module named 'order_triage'").
-    os.chdir(str(SRC))
+    # cloudpickle serializes root_agent by reference (order_triage.* + agent_kit.*), so BOTH
+    # packages must be importable by their bare name on the engine. extra_packages preserves
+    # paths RELATIVE to CWD, so stage both as flat siblings in a temp dir and chdir there (an
+    # absolute path lands wrong → "No module named 'order_triage'").
+    build = pathlib.Path(tempfile.mkdtemp(prefix="vd-agent-engine-"))
+    ignore = shutil.ignore_patterns("__pycache__", "*.pyc")
+    shutil.copytree(AGENT_SRC / "order_triage", build / "order_triage", ignore=ignore)
+    shutil.copytree(LIB_SRC / "agent_kit", build / "agent_kit", ignore=ignore)
+    os.chdir(str(build))
     # Pass a dict (not a proto): the SDK builds its own PscInterfaceConfig and rejects a foreign
     # proto class; proto-plus message fields accept a dict.
     kwargs = dict(
         agent_engine=app,
         requirements=REQUIREMENTS,
-        extra_packages=["order_triage"],
+        extra_packages=["order_triage", "agent_kit"],
         psc_interface_config={"network_attachment": NETWORK_ATTACHMENT},
         display_name="order-triage",
         description="Order-triage agent (ADK+Gemini); tool egress via Apigee over PSC-I; RAG policy grounding.",

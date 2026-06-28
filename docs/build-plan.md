@@ -4,8 +4,9 @@
 > [`adr/0001`](adr/0001-managed-obo-and-central-governance.md). Build the **spine first**, wire the
 > **Apigee governance plane** once the agent loop works, then the **two-user demo** proves OBO→RLS.
 
-The five folders form a pipeline (`knowledge → agent → stubs → infra → app`); the milestones below
-cut across them so each delivers something runnable.
+The five folders form a pipeline (`knowledge → agent → stubs → infra → app`), with a shared `lib/`
+toolkit (`agent_kit`) the agent consumes; the milestones below cut across them so each delivers
+something runnable.
 
 ## M0 — infra bootstrap (foundation)
 
